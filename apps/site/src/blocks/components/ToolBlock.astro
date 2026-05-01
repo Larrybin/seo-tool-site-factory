@@ -1,0 +1,20 @@
+---
+import ToolShellRenderer from '../../tool-shells/ToolShellRenderer.astro';
+import type { ContentDocument, LayoutBlock, SiteContext } from '@factory/site-core';
+
+interface Props {
+  ctx: SiteContext;
+  locale: string;
+  home: ContentDocument;
+  block: LayoutBlock;
+  zone?: string;
+}
+
+const { ctx, locale, block, zone = 'main' } = Astro.props;
+const variant = block.variant || 'card';
+---
+<section class={`page-block page-block--tool page-block--tool-${variant} block-variant block-variant--tool-${variant}`} data-block="tool" data-variant={variant} data-zone={zone}>
+  <div class="container block-inner">
+    <ToolShellRenderer ctx={ctx} locale={locale} variant={variant} />
+  </div>
+</section>

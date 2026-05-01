@@ -1,0 +1,21 @@
+---
+import type { ContentDocument, LayoutBlock, SiteContext } from '@factory/site-core';
+
+interface Props {
+  ctx: SiteContext;
+  locale: string;
+  home: ContentDocument;
+  block: LayoutBlock;
+  zone?: string;
+}
+
+const { home, block, zone = 'main' } = Astro.props;
+const variant = block.variant || 'card';
+const title = typeof block.props?.title === 'string' ? block.props.title : undefined;
+---
+<section class={`page-block page-block--content page-block--content-${variant} block-variant block-variant--content-${variant}`} data-block="content" data-variant={variant} data-zone={zone}>
+  <div class="container block-inner">
+    {title && <div class="section-heading"><h2>{title}</h2></div>}
+    <article class={`content-card content-card--${variant}`} set:html={home.html}></article>
+  </div>
+</section>

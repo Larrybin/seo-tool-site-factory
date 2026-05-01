@@ -1,0 +1,33 @@
+---
+import HeroBlock from './components/HeroBlock.astro';
+import ToolBlock from './components/ToolBlock.astro';
+import ContentBlock from './components/ContentBlock.astro';
+import HowItWorksBlock from './components/HowItWorksBlock.astro';
+import ExamplesBlock from './components/ExamplesBlock.astro';
+import GuideLinksBlock from './components/GuideLinksBlock.astro';
+import FaqBlock from './components/FaqBlock.astro';
+import PrivacyNoteBlock from './components/PrivacyNoteBlock.astro';
+import AdSlotBlock from './components/AdSlotBlock.astro';
+import type { ContentDocument, LayoutBlock, SiteContext } from '@factory/site-core';
+
+interface Props {
+  ctx: SiteContext;
+  locale: string;
+  home: ContentDocument;
+  faq: ContentDocument | null;
+  guides: ContentDocument[];
+  block: LayoutBlock;
+  zone?: string;
+}
+
+const props = Astro.props;
+---
+{props.block.type === 'hero' && <HeroBlock {...props} />}
+{props.block.type === 'tool' && <ToolBlock {...props} />}
+{props.block.type === 'content' && <ContentBlock {...props} />}
+{props.block.type === 'howItWorks' && <HowItWorksBlock {...props} />}
+{props.block.type === 'examples' && <ExamplesBlock {...props} />}
+{props.block.type === 'guideLinks' && <GuideLinksBlock {...props} />}
+{props.block.type === 'faq' && <FaqBlock {...props} />}
+{props.block.type === 'privacyNote' && <PrivacyNoteBlock {...props} />}
+{props.block.type === 'adSlot' && <AdSlotBlock {...props} />}

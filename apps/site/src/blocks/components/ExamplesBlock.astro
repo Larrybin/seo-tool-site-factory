@@ -1,0 +1,46 @@
+---
+import type { ContentDocument, LayoutBlock, SiteContext } from '@factory/site-core';
+
+interface Props {
+  ctx: SiteContext;
+  locale: string;
+  home: ContentDocument;
+  block: LayoutBlock;
+  zone?: string;
+}
+
+const { locale, block, zone = 'main' } = Astro.props;
+const variant = block.variant || 'grid';
+const copy = locale === 'es'
+  ? { eyebrow: 'Ejemplos', title: 'Ejemplos que puedes probar' }
+  : locale === 'fr'
+    ? { eyebrow: 'Exemples', title: 'Exemples à essayer' }
+    : { eyebrow: 'Examples', title: 'Examples you can try' };
+
+function propString(name: string, fallback = ''): string {
+  const value = block.props?.[name];
+  return typeof value === 'string' ? value : fallback;
+}
+
+function propList(name: string, fallback: string[] = []): string[] {
+  const value = block.props?.[name];
+  return Array.isArray(value) ? value.map((item) => String(item)) : fallback;
+}
+
+const items = propList('items', [
+  'Try a short example first.',
+  'Compare the result with the original input.',
+  'Use the output where you need it.'
+]);
+---
+<section class={`page-block page-block--examples page-block--examples-${variant} block-variant block-variant--examples-${variant}`} data-block="examples" data-variant={variant} data-zone={zone}>
+  <div class="container block-inner">
+    <div class="section-heading">
+      <p class="eyebrow">{propString('eyebrow', copy.eyebrow)}</p>
+      <h2>{propString('title', copy.title)}</h2>
+    </div>
+    <div class={`example-grid example-grid--${variant}`}>
+      {items.map((item) => <div class="example-card">{item}</div>)}
+    </div>
+  </div>
+</section>

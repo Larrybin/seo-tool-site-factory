@@ -1,0 +1,51 @@
+---
+import type { ContentDocument, LayoutBlock, SiteContext } from '@factory/site-core';
+
+interface Props {
+  ctx: SiteContext;
+  locale: string;
+  home: ContentDocument;
+  block: LayoutBlock;
+  zone?: string;
+}
+
+const { locale, block, zone = 'main' } = Astro.props;
+const variant = block.variant || 'numbered-cards';
+const copy = locale === 'es'
+  ? { eyebrow: 'Cómo funciona', title: 'Cómo usar esta herramienta' }
+  : locale === 'fr'
+    ? { eyebrow: 'Fonctionnement', title: 'Comment utiliser cet outil' }
+    : { eyebrow: 'How it works', title: 'How to use this tool' };
+
+function propString(name: string, fallback = ''): string {
+  const value = block.props?.[name];
+  return typeof value === 'string' ? value : fallback;
+}
+
+function propList(name: string, fallback: string[] = []): string[] {
+  const value = block.props?.[name];
+  return Array.isArray(value) ? value.map((item) => String(item)) : fallback;
+}
+
+const steps = propList('steps', [
+  'Open the tool and enter or upload your content.',
+  'Adjust the available options for your task.',
+  'Copy, download, or review the result when it is ready.'
+]);
+---
+<section class={`page-block page-block--howItWorks page-block--howItWorks-${variant} block-variant block-variant--howItWorks-${variant}`} data-block="howItWorks" data-variant={variant} data-zone={zone}>
+  <div class="container block-inner">
+    <div class="section-heading">
+      <p class="eyebrow">{propString('eyebrow', copy.eyebrow)}</p>
+      <h2>{propString('title', copy.title)}</h2>
+    </div>
+    <div class={`step-grid step-grid--${variant}`}>
+      {steps.map((step, index) => (
+        <div class="step-card">
+          <span class="step-number">{index + 1}</span>
+          <p>{step}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

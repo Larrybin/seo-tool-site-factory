@@ -1,111 +1,52 @@
 # UI Differentiation System
 
-This repository now supports per-site UI differentiation through a controlled page module system.
+The UI system has two layers.
 
-## Goals
+## Level 1: Configured visual recipes
 
-- Avoid every keyword site looking like the same template with a different H1.
-- Keep pages configurable without allowing arbitrary unsafe layouts.
-- Let each site choose a visual recipe, navigation variant, module order, and block variants.
-- Preserve SEO requirements: one H1, visible content, early tool access, no ads near primary actions.
-
-## Files
-
-Each site can define:
+Every site has:
 
 ```txt
-sites/<site-id>/layout.config.yaml
+theme.config.yaml
+layout.config.yaml
 ```
 
-This complements the existing configs:
+`theme.config.yaml` controls the visual system: theme name, personality, density, surface style, colors, radius, and ad layout behavior.
+
+`layout.config.yaml` controls the homepage recipe and block sequence.
+
+## Level 2: Real structural differentiation
+
+The current implementation adds:
 
 ```txt
-theme.config.yaml        visual system: colors, density, surface, personality
-layout.config.yaml       page recipe: module order and module variants
-tool.config.yaml         tool behavior
-content/                 public copy
-integrations.config.yaml ads, analytics, verification, indexing integrations
+apps/site/src/recipes/
+apps/site/src/blocks/components/
+apps/site/src/tool-shells/
+apps/site/src/styles/real-ui-differentiation-v2.css
 ```
 
-## Layout config shape
+This means sites can now differ by real component structure, not just colors or CSS classes.
 
-```yaml
-schemaVersion: 1
-recipe: performance-dashboard
-chrome:
-  navVariant: compact
-  footerVariant: simple
-home:
-  blocks:
-    - type: hero
-      variant: metric
-      props:
-        eyebrow: Typing metrics
-        badges: [WPM, Accuracy, Errors]
-    - type: tool
-      variant: dashboard
-    - type: howItWorks
-      variant: numbered-cards
-    - type: content
-      variant: card
-    - type: faq
-      variant: accordion
-```
+## Current recipe assignments
 
-## Supported block types
-
-Current MVP block types:
-
-```txt
-hero
-tool
-content
-howItWorks
-examples
-guideLinks
-faq
-privacyNote
-adSlot
-```
-
-## Recommended recipes by category
-
-```txt
-converter       file-drop-studio
-generator       elegant-generator or glitch-playground
-tester          performance-dashboard or formal-assessment
-solver          word-solver
-checker         writing-assistant
-reference       worksheet-learning
-```
-
-## UI audit
-
-Run:
-
-```bash
-pnpm ui-audit --all
-# or
-pnpm site ui-audit --all
-```
-
-The audit prints each site's UI fingerprint:
-
-```txt
-recipe
-nav variant
-theme name
-personality
-density/surface
-block sequence
-```
-
-It also warns when two sites share too much of the same visual fingerprint.
+| Site | Recipe |
+| --- | --- |
+| `typing-speed-test` | `performance-dashboard` |
+| `convertir-imagen-a-png` | `file-drop-studio` |
+| `cursive-generator` | `elegant-generator` |
+| `cursed-text-generator` | `glitch-playground` |
+| `anagram-solver` | `word-solver` |
+| `cursive-alphabet` | `worksheet-learning` |
+| `typing-practice` | `course-practice` |
+| `typing-practice-paragraph` | `editorial-practice` |
+| `typing-test-online` | `formal-assessment` |
+| `correcteur-orthographe` | `writing-assistant` |
 
 ## Rules
 
-- Keep the tool block near the top for tool-first pages.
-- Use `privacyNote` for file, text, and editor-style tools.
-- Do not put `adSlot` directly around copy/download/start/convert actions.
-- Do not hide main content only inside collapsed widgets.
-- For related keyword sites, use different recipes and tool shell variants.
+1. Do not create one-off page files for a site unless at least two sites need the pattern.
+2. Add a block variant before adding ad-hoc markup to MDX.
+3. Add a recipe when a site needs a different page architecture, not merely a different color.
+4. Tool UI and tool shell are separate: tool logic lives in the tool island; shell presentation lives in `tool-shells/`.
+5. Run `pnpm ui-audit --all` before launching a new site or moving a site to a real domain.

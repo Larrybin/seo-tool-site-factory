@@ -9,6 +9,8 @@ Use this skill when creating, improving, or auditing an independent keyword-driv
 
 This repository is an Astro-based static SEO tool-site factory. Each site is represented by a site pack under `sites/<site-id>/`. Shared tool logic belongs under `packages/tools/*`. Interactive tool UI belongs under `apps/site/src/features/*`.
 
+Homepages only use recipe-level architecture: `layout.config.yaml` selects a recipe, block variants, and the tool shell; `BlockRenderer.astro` delegates to `RecipeRenderer.astro`; recipe components own page zones. Do not return to a universal vertical block loop where variants are only CSS classes.
+
 ## Goal
 
 Turn a keyword such as `{keyword} generator`, `{keyword} solver`, `{keyword} maker`, `{keyword} converter`, `{keyword} checker`, `{keyword} calculator`, or `{keyword} formatter` into a production-ready, differentiated, SEO-friendly utility website.
@@ -166,6 +168,37 @@ Failure examples:
 - Floating side card, quote card, or decorative note that competes with the input area.
 - Hero composition that reads like a brand poster before it reads like a working tool.
 - Mobile first screen that shows style, framing, or category cues before obvious interaction.
+
+## Recipe-Level Architecture Contract
+
+All new or changed UI-bearing sites must use the real UI differentiation v2 structure:
+
+```text
+apps/site/src/recipes/
+apps/site/src/blocks/components/
+apps/site/src/tool-shells/
+apps/site/src/styles/real-ui-differentiation-v2.css
+```
+
+Hard rules:
+
+- Use an existing recipe when it fits the product job; add a recipe only when the page architecture itself must differ.
+- Do not build or restore a generic homepage renderer that maps every block into the same linear page flow.
+- Do not treat `layout.config.yaml` variants as cosmetic-only classes. A site's recipe, zone model, block variants, and tool shell must describe real structural choices.
+- Add or adjust a block component variant before putting one-off page structure in MDX content.
+- Keep tool island UI and tool shell separate: `apps/site/src/features/<tool-id>/` owns interaction; `apps/site/src/tool-shells/` owns the page-level tool frame.
+- `ToolRenderer.astro` should render the selected tool island only. It must not own a universal `.tool-shell` wrapper.
+- If two sites share the same recipe, avoid also sharing the same block sequence, tool shell, and content rhythm unless they are intentionally the same product family and `ui-audit` accepts the similarity.
+
+Before implementation, record this structural plan in research or final summary:
+
+```text
+Recipe:
+Zone model:
+Tool shell:
+Primary block variants:
+Reason existing recipes are enough, or reason a new recipe is needed:
+```
 
 ## Continuation commands
 
@@ -338,7 +371,7 @@ Use `/Users/bin/.gstack/repos/gstack/.agents/skills/gstack-design-shotgun/SKILL.
 
 Use `/Users/bin/.codex/skills/frontend-design/SKILL.md` only when translating the approved direction into frontend code.
 
-Use the design direction template. It must be keyword-specific and include explicit UI differentiation from similar factory sites.
+Use the design direction template. It must be keyword-specific and include explicit UI differentiation from similar factory sites. For UI-bearing work, the design direction must name the recipe, zone model, tool shell, and primary block variants. Do not describe differentiation only as colors, typography, or spacing.
 
 For task-first utility pages, `design-direction.md` must include an explicit hierarchy contract for:
 
@@ -368,7 +401,7 @@ For task-first utility pages, pre-implementation design review must explicitly a
 - Which decorative ideas were rejected because they weakened task clarity?
 - How will mobile 390px keep the start action obvious without scrolling through branding or atmosphere first?
 
-Any approved mockup paths or design-board decisions must be recorded in `design-review.md` and reflected in `design-direction.md`, `layout.config.yaml`, and `theme.config.yaml` during implementation.
+Any approved mockup paths or design-board decisions must be recorded in `design-review.md` and reflected in `design-direction.md`, `layout.config.yaml`, `theme.config.yaml`, and the relevant recipe/block/tool-shell files during implementation.
 
 ### 8. Pass the research completion gate
 
@@ -425,6 +458,15 @@ sites/<site-id>/**
 apps/site/src/features/<tool-id>/**
 packages/tools/<tool-id>/**
 renderer registry only when needed
+```
+
+Shared recipe-level UI scope, only when the approved structural plan requires it:
+
+```text
+apps/site/src/recipes/**
+apps/site/src/blocks/components/**
+apps/site/src/tool-shells/**
+apps/site/src/styles/real-ui-differentiation-v2.css
 ```
 
 If a run touches files outside this scope, list them as `Scope drift` in `status.md`, `implementation-trace.md`, or the final summary. Do not modify unrelated dirty files just because they are present in the worktree.
@@ -531,6 +573,8 @@ Interactive UI belongs under:
 apps/site/src/features/<tool-id>/
 ```
 
+The surrounding tool shell belongs to the recipe-level system, not the tool island. Use `layout.config.yaml` tool block variants to choose `ToolShellRenderer.astro`; keep the feature component focused on the input, output, state, and actions for the tool itself.
+
 Before implementing visual UI, read:
 
 ```text
@@ -564,6 +608,7 @@ Task-first utility anti-pattern blacklist:
 - Floating decorative cards or side notes near the hero that compete with the input or output area.
 - Equal visual weight between branding copy and the actual task UI.
 - Card soup below the fold where every block looks structurally identical and the page starts feeling like a generic template.
+- A single linear block sequence reused as the real page architecture for unrelated sites.
 - Mobile hero compositions where users encounter framing, atmosphere, or decorative structure before obvious interaction.
 - Primary actions that are smaller, lower-contrast, or less visually central than secondary copy or decorative objects.
 
@@ -612,7 +657,7 @@ STOP: For task-first utility pages, if the first viewport reads more like a post
 
 ### 15. Register the tool renderer
 
-Update the selected tool routing so that `primaryTool: <tool-id>` can render the correct island.
+Update the selected tool routing so that `primaryTool: <tool-id>` can render the correct island. Keep shell selection in the recipe/block system; do not add a universal wrapper to `ToolRenderer.astro`.
 
 Do not hard-code site IDs, domains, analytics IDs, ad IDs, verification tokens, or canonical URLs inside page components.
 
@@ -633,6 +678,8 @@ The acceptance tests must include:
 - SEO tests
 - Accessibility tests
 - Design-direction checks
+- Recipe-level structure checks
+- Tool-shell and block-variant checks
 - Performance checks
 - Edge cases
 
@@ -651,6 +698,8 @@ pnpm site ui-audit <site-id>
 pnpm site trace-audit <site-id>
 pnpm site launch-review <site-id>
 ```
+
+For `pnpm site ui-audit <site-id>`, inspect the structural output, not only the exit code. The recipe, zone model, tool shell, block sequence, and block variants must match the approved structural plan, and similarity warnings must be fixed or explicitly justified.
 
 If multiple sites were changed, also run:
 

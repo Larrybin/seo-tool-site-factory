@@ -1,0 +1,32 @@
+---
+import type { ContentDocument, LayoutBlock, SiteContext } from '@factory/site-core';
+
+interface Props {
+  ctx: SiteContext;
+  locale: string;
+  home: ContentDocument;
+  block: LayoutBlock;
+  zone?: string;
+}
+
+const { locale, block, zone = 'main' } = Astro.props;
+const variant = block.variant || 'inline';
+const copy = locale === 'es'
+  ? { title: 'Privacidad', text: 'Esta herramienta evita recopilar el contenido original del usuario en analítica.' }
+  : locale === 'fr'
+    ? { title: 'Confidentialité', text: 'Cet outil évite de collecter le texte original dans l’analytique.' }
+    : { title: 'Privacy note', text: 'This tool is designed to avoid collecting raw user input in analytics.' };
+
+function propString(name: string, fallback = ''): string {
+  const value = block.props?.[name];
+  return typeof value === 'string' ? value : fallback;
+}
+---
+<section class={`page-block page-block--privacyNote page-block--privacyNote-${variant} block-variant block-variant--privacyNote-${variant}`} data-block="privacyNote" data-variant={variant} data-zone={zone}>
+  <div class="container block-inner">
+    <div class={`privacy-panel privacy-panel--${variant}`}>
+      <strong>{propString('title', copy.title)}</strong>
+      <p>{propString('text', copy.text)}</p>
+    </div>
+  </div>
+</section>

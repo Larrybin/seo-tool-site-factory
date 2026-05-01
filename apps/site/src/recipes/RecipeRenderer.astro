@@ -1,0 +1,36 @@
+---
+import DefaultRecipe from './DefaultRecipe.astro';
+import PerformanceDashboard from './PerformanceDashboard.astro';
+import FileDropStudio from './FileDropStudio.astro';
+import ElegantGenerator from './ElegantGenerator.astro';
+import GlitchPlayground from './GlitchPlayground.astro';
+import WordSolver from './WordSolver.astro';
+import WorksheetLearning from './WorksheetLearning.astro';
+import CoursePractice from './CoursePractice.astro';
+import EditorialPractice from './EditorialPractice.astro';
+import FormalAssessment from './FormalAssessment.astro';
+import WritingAssistant from './WritingAssistant.astro';
+import type { ContentDocument, SiteContext } from '@factory/site-core';
+
+interface Props {
+  ctx: SiteContext;
+  locale: string;
+  home: ContentDocument;
+  faq: ContentDocument | null;
+  guides: ContentDocument[];
+}
+
+const props = Astro.props;
+const recipe = props.ctx.layoutConfig.recipe;
+---
+{recipe === 'performance-dashboard' && <PerformanceDashboard {...props} />}
+{recipe === 'file-drop-studio' && <FileDropStudio {...props} />}
+{recipe === 'elegant-generator' && <ElegantGenerator {...props} />}
+{recipe === 'glitch-playground' && <GlitchPlayground {...props} />}
+{recipe === 'word-solver' && <WordSolver {...props} />}
+{recipe === 'worksheet-learning' && <WorksheetLearning {...props} />}
+{recipe === 'course-practice' && <CoursePractice {...props} />}
+{recipe === 'editorial-practice' && <EditorialPractice {...props} />}
+{recipe === 'formal-assessment' && <FormalAssessment {...props} />}
+{recipe === 'writing-assistant' && <WritingAssistant {...props} />}
+{!['performance-dashboard','file-drop-studio','elegant-generator','glitch-playground','word-solver','worksheet-learning','course-practice','editorial-practice','formal-assessment','writing-assistant'].includes(recipe) && <DefaultRecipe {...props} />}

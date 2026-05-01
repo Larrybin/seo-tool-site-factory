@@ -1,0 +1,49 @@
+---
+import RenderBlock from '../blocks/RenderBlock.astro';
+import type { ContentDocument, LayoutBlock, SiteContext } from '@factory/site-core';
+
+interface Props {
+  ctx: SiteContext;
+  locale: string;
+  home: ContentDocument;
+  faq: ContentDocument | null;
+  guides: ContentDocument[];
+}
+
+const { ctx, locale, home, faq, guides } = Astro.props;
+const blocks = ctx.layoutConfig.home.blocks;
+
+function block(type: LayoutBlock['type'], fallbackVariant = 'default'): LayoutBlock {
+  return blocks.find((item) => item.type === type) ?? { type, variant: fallbackVariant, props: {} };
+}
+
+function blocksOf(type: LayoutBlock['type']): LayoutBlock[] {
+  return blocks.filter((item) => item.type === type);
+}
+
+const hero = block('hero', 'simple');
+const tool = block('tool', 'card');
+const content = block('content', 'card');
+const faqBlock = block('faq', 'accordion');
+const privacy = block('privacyNote', 'inline');
+const how = block('howItWorks', 'numbered-cards');
+const examples = block('examples', 'grid');
+const guideLinks = block('guideLinks', 'cards');
+const ads = blocksOf('adSlot');
+---
+
+<div class="recipe-layout recipe-layout--editorial-practice" data-recipe-layout="editorial-practice">
+  <div class="recipe-zone recipe-zone--editorial-header">
+    <RenderBlock ctx={ctx} locale={locale} home={home} faq={faq} guides={guides} block={hero} zone="library-hero" />
+  </div>
+  <div class="recipe-zone recipe-zone--editorial-library">
+    <div class="recipe-main recipe-main--paragraphs">
+      <RenderBlock ctx={ctx} locale={locale} home={home} faq={faq} guides={guides} block={tool} zone="paragraph-tool" />
+      <RenderBlock ctx={ctx} locale={locale} home={home} faq={faq} guides={guides} block={content} zone="editorial-copy" />
+    </div>
+    <aside class="recipe-aside recipe-aside--paragraphs">
+      <RenderBlock ctx={ctx} locale={locale} home={home} faq={faq} guides={guides} block={examples} zone="paragraph-styles" />
+      <RenderBlock ctx={ctx} locale={locale} home={home} faq={faq} guides={guides} block={faqBlock} zone="faq" />
+    </aside>
+  </div>
+</div>

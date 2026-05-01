@@ -1,0 +1,44 @@
+---
+import type { ContentDocument, LayoutBlock, SiteContext } from '@factory/site-core';
+import { getGuidePath } from '@factory/seo';
+
+interface Props {
+  ctx: SiteContext;
+  locale: string;
+  home: ContentDocument;
+  guides: ContentDocument[];
+  block: LayoutBlock;
+  zone?: string;
+}
+
+const { ctx, locale, guides, block, zone = 'main' } = Astro.props;
+const variant = block.variant || 'cards';
+const copy = locale === 'es'
+  ? { eyebrow: 'Guías', title: 'Guías útiles' }
+  : locale === 'fr'
+    ? { eyebrow: 'Guides', title: 'Guides utiles' }
+    : { eyebrow: 'Guides', title: 'Helpful guides' };
+
+function propString(name: string, fallback = ''): string {
+  const value = block.props?.[name];
+  return typeof value === 'string' ? value : fallback;
+}
+---
+{guides.length > 0 && (
+  <section class={`page-block page-block--guideLinks page-block--guideLinks-${variant} block-variant block-variant--guideLinks-${variant}`} data-block="guideLinks" data-variant={variant} data-zone={zone}>
+    <div class="container block-inner">
+      <div class="section-heading">
+        <p class="eyebrow">{propString('eyebrow', copy.eyebrow)}</p>
+        <h2>{propString('title', copy.title)}</h2>
+      </div>
+      <div class={`guide-grid guide-grid--${variant}`}>
+        {guides.map((guide) => (
+          <a class="guide-card" href={getGuidePath(ctx, locale, guide.frontmatter.slug)}>
+            <strong>{guide.frontmatter.title}</strong>
+            <span>{guide.frontmatter.description}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

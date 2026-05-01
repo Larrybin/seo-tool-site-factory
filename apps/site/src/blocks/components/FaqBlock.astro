@@ -1,0 +1,21 @@
+---
+import type { ContentDocument, LayoutBlock, SiteContext } from '@factory/site-core';
+
+interface Props {
+  ctx: SiteContext;
+  locale: string;
+  faq: ContentDocument | null;
+  block: LayoutBlock;
+  zone?: string;
+}
+
+const { faq, block, zone = 'main' } = Astro.props;
+const variant = block.variant || 'accordion';
+---
+{faq && (
+  <section class={`page-block page-block--faq page-block--faq-${variant} block-variant block-variant--faq-${variant}`} data-block="faq" data-variant={variant} data-zone={zone}>
+    <div class="container block-inner">
+      <article class={`content-card faq-card faq-card--${variant}`} set:html={faq.html}></article>
+    </div>
+  </section>
+)}
