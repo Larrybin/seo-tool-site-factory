@@ -83,7 +83,6 @@ const chromeCopy = locale === 'es'
         </a>
         <nav class="nav" aria-label={chromeCopy.navLabel}>
           <a href={seo.homeUrl}>{chromeCopy.home}</a>
-          <LanguageSwitcher ctx={ctx} locale={locale} />
         </nav>
       </div>
     </header>
@@ -91,8 +90,9 @@ const chromeCopy = locale === 'es'
       <slot />
     </main>
     <footer class={`footer footer--${ctx.layoutConfig.chrome.footerVariant}`}>
-      <div class="container">
+      <div class="container footer-inner">
         <p>© {new Date().getFullYear()} {ctx.siteConfig.brandName}. {chromeCopy.footer}</p>
+        <LanguageSwitcher ctx={ctx} locale={locale} />
       </div>
     </footer>
   </body>
