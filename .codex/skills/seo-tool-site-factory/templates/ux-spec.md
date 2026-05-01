@@ -17,6 +17,13 @@ Required elements:
 - Example starter chips
 - Privacy reassurance if users enter sensitive text/files
 
+Tool-first rules:
+
+- The first screen must read as a working tool, not a landing page.
+- The tool container must hold more visual weight than the headline and decorative content.
+- A user should know where to start within 3 seconds without reading body copy.
+- Decorative or branding elements must not appear more actionable than the actual tool.
+
 ## 3. Primary Task Path
 
 The ideal task path should be:
@@ -52,6 +59,7 @@ Target: complete the core task in under 3 interactions.
 - Buttons use comfortable touch targets.
 - Copy/reset actions are not hidden.
 - Explanatory content comes after the tool.
+- The first obvious interaction target appears before non-essential decorative content.
 
 ## 6. Accessibility
 
@@ -107,9 +115,11 @@ Differentiation choices for this site:
 ## 10. Quality Checklist
 
 - Tool visible early.
+- Tool is the dominant first-viewport object.
 - Main task is obvious.
 - Examples are useful.
 - Copy action is reliable.
 - Mobile layout is usable.
 - Privacy note is close to the tool.
 - Page does not feel like a thin template.
+- Removing decorative elements would not make the page substantially easier to use.

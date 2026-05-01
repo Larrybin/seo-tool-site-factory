@@ -33,6 +33,14 @@ Apply these principles throughout the run:
 - Treat every result as evidence. Weak competitor data, unclear intent, thin differentiation, or UX friction are signals to adjust direction, narrow scope, or stop.
 - Stop when the site is clearly useful, supportable, and evidenced. Do not add speculative features, abstract future systems, or SEO filler just to look complete.
 
+For task-first utility pages such as checkers, converters, calculators, formatters, testers, and other paste-run-copy tools, apply this priority order:
+
+```text
+task clarity > speed to first action > output clarity > trust signals > visual expression
+```
+
+If a visual idea conflicts with this order, remove or weaken the visual idea. Do not let aesthetic ambition outrank task completion.
+
 Use this four-step loop when the next action is unclear:
 
 ```text
@@ -138,6 +146,26 @@ Rules:
 - `reused-existing-ui` still requires a browser task-path check for the selected site before implementation can be called complete.
 - `copy-only`, `config-only`, and `no-ui-change` must be explicitly justified; do not use them to avoid UI work when the user asked to build or finish a UI-bearing site.
 - In batch work, classify each site separately. Do not use evidence from one site to satisfy another site.
+
+## Tool-First Viewport Contract
+
+For task-first utility pages, the first viewport must behave like a tool, not like a marketing poster.
+
+Hard rules:
+
+- The largest visual entity in the first viewport must be the tool container, not the headline, not a decorative panel, and not a hero illustration.
+- The primary input and the primary action must be visible immediately on desktop and in the early mobile viewport at 390px width.
+- The tool container must hold more visual weight than surrounding copy. If the eye lands on the headline or decoration before the tool, the contract is failing.
+- H1, subtitle, badges, and trust copy may support the tool, but they must not delay the start of the task.
+- Decorative elements are allowed only when removing them would make the page feel worse without making the page easier to use. If removing a decorative element improves clarity, delete it.
+- A user who does not read the body copy must still understand where to start, what the tool does, and what action to take next.
+
+Failure examples:
+
+- Oversized headline that pushes the tool below the user's attention center.
+- Floating side card, quote card, or decorative note that competes with the input area.
+- Hero composition that reads like a brand poster before it reads like a working tool.
+- Mobile first screen that shows style, framing, or category cues before obvious interaction.
 
 ## Continuation commands
 
@@ -312,6 +340,13 @@ Use `/Users/bin/.codex/skills/frontend-design/SKILL.md` only when translating th
 
 Use the design direction template. It must be keyword-specific and include explicit UI differentiation from similar factory sites.
 
+For task-first utility pages, `design-direction.md` must include an explicit hierarchy contract for:
+
+- what the user notices first
+- what the user clicks first
+- what must remain visible in the first viewport
+- which decorative elements are intentionally excluded because they would compete with the tool
+
 For this repository, do not blindly overwrite root `DESIGN.md` for every single site. Prefer site-specific or cluster-specific design records unless the whole factory design system is changing.
 
 ### 7. Review the design plan before implementation
@@ -325,6 +360,13 @@ sites/<site-id>/research/design-review.md
 Use `/Users/bin/.gstack/repos/gstack/.agents/skills/gstack-plan-design-review/SKILL.md` when the site has UI scope and a design plan exists. The review should happen after product/SEO/UX/design direction are drafted and before implementation.
 
 Use the design review template. Check hierarchy, states, journey, AI-template risk, design-system alignment, responsive behavior, accessibility, and unresolved visual choices.
+
+For task-first utility pages, pre-implementation design review must explicitly answer:
+
+- Why will the first viewport read as a tool instead of a landing page?
+- What visual element is dominant, and why is it the tool rather than the headline?
+- Which decorative ideas were rejected because they weakened task clarity?
+- How will mobile 390px keep the start action obvious without scrolling through branding or atmosphere first?
 
 Any approved mockup paths or design-board decisions must be recorded in `design-review.md` and reflected in `design-direction.md`, `layout.config.yaml`, and `theme.config.yaml` during implementation.
 
@@ -498,6 +540,8 @@ sites/<site-id>/research/design-review.md
 
 Use `/Users/bin/.codex/skills/frontend-design/SKILL.md` for production-grade frontend implementation. Treat the approved design direction as the source of truth; do not invent a new visual system during implementation.
 
+When `frontend-design` suggestions conflict with task-first clarity, override them in favor of the tool workflow. In this repository, utility pages must not adopt bold asymmetry, oversized hero moments, floating decorative cards, or expressive layout breaks when those choices weaken immediate usability.
+
 STOP: Do not implement visual UI before `design-direction.md` and pre-implementation `design-review.md` exist and pass the design gate. A deferred design gate blocks UI implementation unless the user explicitly approves a code-only bypass.
 
 UX requirements:
@@ -513,6 +557,15 @@ UX requirements:
 - Visible focus states.
 - No ads near primary actions.
 - No raw user input in analytics events.
+
+Task-first utility anti-pattern blacklist:
+
+- Oversized hero typography that visually outranks the tool.
+- Floating decorative cards or side notes near the hero that compete with the input or output area.
+- Equal visual weight between branding copy and the actual task UI.
+- Card soup below the fold where every block looks structurally identical and the page starts feeling like a generic template.
+- Mobile hero compositions where users encounter framing, atmosphere, or decorative structure before obvious interaction.
+- Primary actions that are smaller, lower-contrast, or less visually central than secondary copy or decorative objects.
 
 ### 14. Pass the post-UI optimization gate
 
@@ -536,6 +589,15 @@ Gate rules:
 - If browser tooling or screenshots are unavailable, record `Deferred:` with the blocker, set implementation status to `BLOCKED`, and stop unless the user explicitly approves bypass.
 - Record findings and fixes in `sites/<site-id>/research/design-review.md` and `sites/<site-id>/research/acceptance-tests.md`.
 
+Post-UI review for task-first utility pages must explicitly answer:
+
+- Does the first screen look like a tool or like a landing page?
+- Is the tool container the dominant visual object?
+- Can the user start the main task without reading explanatory body copy?
+- Is the primary action clearly stronger than nearby decorative or secondary elements?
+- On mobile 390px, do users encounter the interactive start before any non-essential visual flourish?
+- If all decorative elements were removed, would usability improve? If yes, the design is over-decorated and must be simplified.
+
 STOP: Do not call UI implementation complete after rendering alone. Record design-review, browser QA, interaction QA when applicable, and benchmark evidence.
 
 STOP: Do not mark full GStack visual review as complete without post-implementation evidence. A report-only placeholder or a deferred note is not a completed design review.
@@ -545,6 +607,8 @@ STOP: For a new UI-bearing site, do not set `Implementation status: READY` unles
 STOP: If UI interactions changed, do not set `Implementation status: READY` unless `gstack-qa`, `gstack-qa-only`, or an equivalent browser interaction path ran and is recorded.
 
 STOP: If post-UI design review or required interaction QA is deferred, set `Implementation status: BLOCKED` or `BYPASSED_BY_USER`; keep `Launch status: DRAFT_ONLY`.
+
+STOP: For task-first utility pages, if the first viewport reads more like a poster, branding panel, or marketing landing page than a working tool, the post-UI gate has failed even if screenshots, audits, and interactions exist.
 
 ### 15. Register the tool renderer
 

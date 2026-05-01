@@ -26,6 +26,7 @@
 ## UX Tests
 
 - Tool appears above the fold on 390px mobile width.
+- Tool is the dominant visual object in the first viewport.
 - User can complete the primary task without login.
 - User can paste/input and copy/use output without excessive scrolling.
 - Copy success state appears when relevant.
@@ -84,6 +85,8 @@
 - `layout.config.yaml` reflects the selected layout recipe and block order.
 - `theme.config.yaml` reflects the selected typography, color, density, and surface strategy.
 - The above-the-fold UI does not use a generic centered hero plus three feature cards.
+- The above-the-fold UI does not let the headline or a decorative card visually outrank the tool.
+- The first screen reads like a tool, not a marketing landing page.
 - The UI is visibly differentiated from similar existing factory sites.
 - Mobile layout matches the design direction at 390px width.
 
