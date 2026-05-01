@@ -37,6 +37,21 @@ sites/{site_id}/research/status.md
 sites/{site_id}/research/launch-review.md
 ```
 
+## Decision frame
+
+Use this prompt as a working decision frame, not a checklist dump.
+
+```text
+Skill = product strategy philosophy + minimal complete workflow + necessary repository facts
+```
+
+Before editing code, make sure the current run can answer:
+
+- What user job is this site solving?
+- What ranking or product gap makes this site worth building?
+- What evidence changed the implementation plan?
+- What is still deferred, and why?
+
 Operating mode:
 
 - Default mode for this prompt is `implement`.
@@ -193,6 +208,19 @@ Research status: READY / READY_WITH_FALLBACK / BLOCKED / NOT_ATTEMPTED
 Implementation status: READY / BLOCKED / BYPASSED_BY_USER
 Launch status: DRAFT_ONLY / READY_FOR_REVIEW / READY_TO_INDEX
 ```
+
+## Current success standard
+
+- User job:
+- Winning angle:
+- Launch constraint:
+
+## Evidence used so far
+
+- Evidence used:
+- Decisions made:
+- Implementation implications:
+- Deferred items:
 
 STOP: Do not start implementation with `Research readiness < 7` unless the user explicitly approves fallback/code-only implementation.
 

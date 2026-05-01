@@ -15,6 +15,33 @@ Turn a keyword such as `{keyword} generator`, `{keyword} solver`, `{keyword} mak
 
 Do not create generic template pages. Every site must have a clear user job, competitor-informed UX improvements, original examples, useful SEO content, edge-case handling, an intentional design direction, and acceptance tests.
 
+## Skill philosophy
+
+Use this skill as a product-decision framework, not only as a document checklist.
+
+High-quality execution in this repository follows this shape:
+
+```text
+Skill = product strategy philosophy + minimal complete workflow + necessary repository facts
+```
+
+Apply these principles throughout the run:
+
+- Start from the user job and ranking gap, not from the scaffold. The site exists to solve a specific search task better than current results, not to fill a site slot.
+- Research is decision input, not a post-hoc explanation. Every required research file must change implementation choices, content structure, UX, or launch readiness.
+- Choose the smallest differentiated site that can win the keyword. Prefer a clear primary workflow, strong defaults, and specific examples over feature breadth.
+- Treat every result as evidence. Weak competitor data, unclear intent, thin differentiation, or UX friction are signals to adjust direction, narrow scope, or stop.
+- Stop when the site is clearly useful, supportable, and evidenced. Do not add speculative features, abstract future systems, or SEO filler just to look complete.
+
+Use this four-step loop when the next action is unclear:
+
+```text
+1. Define success for this keyword: user task, winning angle, and launch constraint.
+2. Choose the fastest validating move: research, design, implementation, or gate repair.
+3. Inspect the result as evidence and update the plan: continue, narrow, defer, or block.
+4. Stop when the success standard is met, or record the blocker explicitly.
+```
+
 ## Required inputs
 
 Minimum input:
@@ -55,6 +82,8 @@ audit
 
 Default to `research-only` for keyword or competitor research. Default to `design-only` when the user asks for visual direction without code. Default to `implement` only when the user asks to build, improve, or finish the site. Use `post-ui-review` after meaningful UI changes, `launch-review` before indexing decisions, and `repair-gate` when a previous run failed a gate and needs targeted fixes.
 
+`implement` means a complete gated execution for the selected site: research gate, design gate, implementation gate, post-UI QA gate, trace gate, and launch-review gate. Do not silently downgrade `implement` into research cleanup, content cleanup, or trace writing. If a required gate cannot pass, stop at that phase, record `BLOCKED`, and tell the user exactly what evidence is missing.
+
 For exact mode definitions, completion statuses, readiness scores, and hard stop rules, read `references/gates.md` when the task may cross from research into implementation.
 
 STOP: In `research-only`, `design-only`, `audit`, and `launch-review`, do not edit implementation files unless the user explicitly changes the mode. In `post-ui-review`, do not fix code unless the user approved fix mode or the active skill is `gstack-qa` / `gstack-design-review` with fix permission.
@@ -80,6 +109,13 @@ For each phase, update `sites/<site-id>/research/status.md` when it exists and r
 
 Do not mix phases silently. Research must be a decision input before implementation, not a post-hoc explanation after implementation files have already changed.
 
+Phase completion is strict:
+
+- A phase is complete only when its required evidence exists and no blocking `Deferred:` item remains.
+- `Deferred:` is a blocker, not a pass condition, unless the user explicitly approves bypassing that gate for this run.
+- If a gate is bypassed by the user, record `BYPASSED_BY_USER`, keep launch status conservative, and do not describe the site as fully complete.
+- Do not begin the next phase while the current phase has unresolved blockers.
+
 Use these workflow checks when applicable:
 
 ```bash
@@ -87,6 +123,21 @@ pnpm site research-audit <site-id>
 pnpm site trace-audit <site-id>
 pnpm site launch-review <site-id>
 ```
+
+## UI scope classification
+
+Before implementation writes, classify the site change and record it in `status.md`, `codex-build-prompt.md`, or the final summary:
+
+```text
+UI scope: no-ui-change | copy-only | config-only | reused-existing-ui | shared-ui-change | new-ui-change
+```
+
+Rules:
+
+- `new-ui-change` and `shared-ui-change` require Phase 2 design evidence and Phase 4 browser/interaction evidence before implementation can be called complete.
+- `reused-existing-ui` still requires a browser task-path check for the selected site before implementation can be called complete.
+- `copy-only`, `config-only`, and `no-ui-change` must be explicitly justified; do not use them to avoid UI work when the user asked to build or finish a UI-bearing site.
+- In batch work, classify each site separately. Do not use evidence from one site to satisfy another site.
 
 ## Continuation commands
 
@@ -279,7 +330,7 @@ Any approved mockup paths or design-board decisions must be recorded in `design-
 
 ### 8. Pass the research completion gate
 
-A keyword research pass is not complete if it only updates `competitor-research.md`. Before implementation, update every file below with keyword-specific decisions, or add a `Deferred:` note in that file explaining the blocker, reason, and next action.
+A keyword research pass is not complete if it only updates `competitor-research.md`. Before implementation, update every file below with keyword-specific decisions. If any required file has a `Deferred:` blocker, the research gate is blocked unless the user explicitly approves bypassing that specific gate.
 
 Required research outputs for the pre-implementation research gate include keyword intent, competitor research, product requirements, SEO spec, UX spec, design direction, design review, acceptance tests, `status.md`, `brief.v2.draft.yaml`, and `codex-build-prompt.md`.
 
@@ -290,9 +341,9 @@ Completion rules:
 - Do not stop after competitor research unless the user explicitly asked for competitor research only.
 - Do not leave template placeholders, empty tables, or generic boilerplate as if they were completed research.
 - Do not count a file as complete just because it exists.
-- Do not count `Deferred:` as valid unless it includes the blocker, missing evidence, impact, and next action.
+- Do not count `Deferred:` as complete. It must include the blocker, missing evidence, impact, and next action, then stop the phase unless the user explicitly approves bypass.
 - Do not assign high readiness scores from generic claims. Scores must be traceable to evidence in the research files.
-- If a file cannot be completed yet, add `Deferred:` with the reason, what evidence is missing, and the next action.
+- If a file cannot be completed yet, add `Deferred:` with the reason, what evidence is missing, and the next action, then set the phase status to `BLOCKED`.
 - Completed research files must make concrete decisions for this keyword. At minimum, the completed set must include evidence used, decisions made, and implementation implications across competitor, product, SEO, UX, design, acceptance, and build prompt files.
 - The final research summary must list completed files and deferred files with reasons.
 - Run `pnpm site research-audit <site-id>` before moving into implementation when the command is available. Fix P0 issues or record why the gate is explicitly bypassed by the user.
@@ -310,7 +361,7 @@ sites/<site-id>/research/*
 sites/<site-id>/research/brief.v2.draft.yaml
 ```
 
-Implementation writes are blocked until the research files are completed or explicitly marked `Deferred:`:
+Implementation writes are blocked until the required research and design files are completed with no unresolved `Deferred:` blockers:
 
 ```text
 apps/**
@@ -349,9 +400,10 @@ To pass this gate, record in `sites/<site-id>/research/codex-build-prompt.md` or
 | `not-attempted` | Blocked unless the user explicitly asks for code-only work. |
 
 - For `blocked-with-evidence`, record attempted URL, timestamp, blocker evidence, fallback source, and fallback confidence.
-- Product, SEO, UX, design, and acceptance files completed or deferred.
+- Product, SEO, UX, design, and acceptance files completed with no unresolved blockers.
 - Design-new decision made.
-- Pre-implementation design review completed or deferred.
+- Pre-implementation design review completed for UI-bearing work.
+- UI scope classification recorded.
 - Implementation write scope approved.
 
 If the user explicitly asks for code-only work, state that the research gate is being bypassed for that request and do not pretend the site is launch-ready.
@@ -371,14 +423,14 @@ Launch readiness:
 Scoring guide:
 
 - `Research readiness`: 10 means Bing top 5 captured, all research files keyword-specific, and no deferred blocker; 7 means usable fallback with evidence; 0-3 means not attempted or mostly placeholders.
-- `Design specificity`: 10 means the visual direction, states, mobile behavior, and differentiation are explicit enough to implement; 7 means usable but some polish deferred; 0-3 means generic or missing.
+- `Design specificity`: 10 means the visual direction, states, mobile behavior, and differentiation are explicit enough to implement; 7 means usable with only non-blocking polish notes; 0-3 means generic or missing.
 - `Launch readiness`: 10 means validation, SEO, performance, UI audit, and post-UI review pass and indexing can be considered; 7 means draft is reviewable; 0-3 means draft-only or blocked.
 
 Score caps:
 
 - Bing status `blocked-with-evidence`: `Research readiness <= 7`.
 - Bing status `not-attempted`: `Research readiness <= 3`.
-- Missing or deferred pre-implementation `plan-design-review` for meaningful UI work: `Design specificity <= 5`.
+- Missing or deferred pre-implementation `plan-design-review` for meaningful UI work blocks implementation unless the user explicitly approves bypass.
 - Missing browser/screenshot evidence after meaningful UI work: `Launch readiness <= 5`.
 
 STOP: Do not start implementation with `Research readiness < 7` unless the user explicitly approves fallback/code-only implementation.
@@ -446,7 +498,7 @@ sites/<site-id>/research/design-review.md
 
 Use `/Users/bin/.codex/skills/frontend-design/SKILL.md` for production-grade frontend implementation. Treat the approved design direction as the source of truth; do not invent a new visual system during implementation.
 
-STOP: Do not implement visual UI before `design-direction.md` and pre-implementation `design-review.md` exist, unless they are explicitly deferred with a reason and the task is code-only.
+STOP: Do not implement visual UI before `design-direction.md` and pre-implementation `design-review.md` exist and pass the design gate. A deferred design gate blocks UI implementation unless the user explicitly approves a code-only bypass.
 
 UX requirements:
 
@@ -464,7 +516,7 @@ UX requirements:
 
 ### 14. Pass the post-UI optimization gate
 
-After UI implementation, the site is not implementation-complete until UI quality has been reviewed or explicitly deferred with a reason.
+After UI implementation, the site is not implementation-complete until UI quality has been reviewed with evidence for the selected site. A deferred browser/design/QA review blocks implementation completion; it is not a completed draft implementation.
 
 Use these GStack skills when available:
 
@@ -481,18 +533,18 @@ Gate rules:
 - Run `qa` when UI interactions changed and direct fixes are allowed. Use `qa-only` instead when the user asks for report-only QA or when fixes need approval first.
 - Run `benchmark` before launch, after large CSS/JS changes, or after adding dependencies that could affect page weight.
 - Capture browser evidence after meaningful UI work: desktop screenshot, 390px mobile screenshot, first-viewport tool visibility, main task path, visual hierarchy issues, fixes applied, and remaining issues.
-- If browser tooling or screenshots are unavailable, record `Deferred:` with the blocker and cap `Launch readiness <= 5`.
-- Record findings, fixes, or `Deferred:` reasons in `sites/<site-id>/research/design-review.md` and `sites/<site-id>/research/acceptance-tests.md`.
+- If browser tooling or screenshots are unavailable, record `Deferred:` with the blocker, set implementation status to `BLOCKED`, and stop unless the user explicitly approves bypass.
+- Record findings and fixes in `sites/<site-id>/research/design-review.md` and `sites/<site-id>/research/acceptance-tests.md`.
 
-STOP: Do not call UI implementation complete after rendering alone. Record design-review/QA/benchmark results or explicit `Deferred:` reasons.
+STOP: Do not call UI implementation complete after rendering alone. Record design-review, browser QA, interaction QA when applicable, and benchmark evidence.
 
 STOP: Do not mark full GStack visual review as complete without post-implementation evidence. A report-only placeholder or a deferred note is not a completed design review.
 
-STOP: For a new UI-bearing site, do not score `Launch readiness > 4` unless post-UI `gstack-design-review` ran after implementation.
+STOP: For a new UI-bearing site, do not set `Implementation status: READY` unless post-UI browser/design evidence exists after implementation.
 
-STOP: If UI interactions changed, do not score `Launch readiness > 5` unless `gstack-qa` or `gstack-qa-only` ran.
+STOP: If UI interactions changed, do not set `Implementation status: READY` unless `gstack-qa`, `gstack-qa-only`, or an equivalent browser interaction path ran and is recorded.
 
-STOP: If post-UI design review and interaction QA are both deferred, keep `Launch status: DRAFT_ONLY`.
+STOP: If post-UI design review or required interaction QA is deferred, set `Implementation status: BLOCKED` or `BYPASSED_BY_USER`; keep `Launch status: DRAFT_ONLY`.
 
 ### 15. Register the tool renderer
 
@@ -544,6 +596,8 @@ pnpm ops report
 
 Fix P0 issues before considering the work complete. Note any P1/P2 tradeoffs in the final summary.
 
+For batch work, complete gates per site. Do not mark the batch complete until every changed site has its own completed research, design, implementation, post-UI QA, trace, and launch-review evidence. If that is too much for one pass, finish one site fully and leave the remaining sites unchanged or explicitly `BLOCKED`.
+
 STOP: Do not enable indexing or call the site launch-ready until validation has no P0 issues and launch status is explicitly `READY_TO_INDEX`.
 
 ### 18. Pass the research consumption trace gate
@@ -571,12 +625,15 @@ Trace rules:
 
 - Before implementation, `implementation-trace.md` may be `pending-implementation`.
 - After implementation, do not call implementation complete until the trace status is `complete`.
+- `Trace status: complete` requires completed validation evidence for every changed implementation surface. For UI-bearing work, that includes post-implementation browser/design evidence and interaction evidence when interactions changed.
 - Do not use a generic summary. Every meaningful row must map `research source -> decision -> implementation file or behavior -> validation evidence -> status`.
-- If implementation intentionally does not consume a research decision, record it under unconsumed/deferred research.
+- If implementation intentionally does not consume a research decision, record it under unconsumed research with reason, impact, and next action. If the unconsumed item blocks a required gate, the trace cannot be `complete`.
 - Reconcile stale research statuses after implementation, such as `research-only`, `future implementation`, or `blocked until implement request`, when they no longer describe the current state.
 - `pnpm site trace-audit <site-id>` must pass before an implementation-complete or launch-ready claim.
 
 STOP: Do not call a site implementation complete without an updated `implementation-trace.md` for non-trivial site pack, tool logic, UI, or content changes.
+
+STOP: Do not write `Trace status: complete` when required UI design, browser screenshots, interaction QA, command validation, or affected-site validation is deferred.
 
 ### 19. Pass the launch readiness dashboard
 
@@ -616,6 +673,8 @@ When finishing a site implementation, summarize:
 Site ID:
 Primary keyword:
 Mode:
+Current phase:
+UI scope:
 Decision score:
 Research readiness:
 Design specificity:

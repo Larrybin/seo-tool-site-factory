@@ -103,6 +103,16 @@ function auditResearch(): void {
     }
   }
 
+  for (const file of ['status.md', 'codex-build-prompt.md']) {
+    const content = readResearch(file);
+    if (!content) continue;
+    if (content.includes('## Success Standard') || content.includes('## Decision frame')) {
+      if (!hasDecisionFrame(content)) {
+        add('P1', 'DECISION_FRAME_MISSING', `${file} must include the decision frame fields.`);
+      }
+    }
+  }
+
   const competitor = readResearch('competitor-research.md');
   if (!competitor) return;
 
@@ -280,6 +290,19 @@ function looksPlaceholder(content: string): boolean {
 function hasValidDeferred(content: string): boolean {
   const lower = content.toLowerCase();
   return lower.includes('deferred:') && lower.includes('blocker') && lower.includes('missing evidence') && lower.includes('impact') && lower.includes('next action');
+}
+
+function hasDecisionFrame(content: string): boolean {
+  const required = [
+    'User job:',
+    'Winning angle:',
+    'Launch constraint:',
+    'Evidence used:',
+    'Decisions made:',
+    'Implementation implications:',
+    'Deferred items:'
+  ];
+  return required.every((label) => content.includes(label));
 }
 
 function captureValue(content: string, pattern: RegExp): string | undefined {

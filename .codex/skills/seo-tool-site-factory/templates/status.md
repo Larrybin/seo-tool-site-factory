@@ -11,6 +11,19 @@
 - Current mode: research-only / design-only / implement / post-ui-review / launch-review / repair-gate / audit
 - Current phase: research gate / design gate / implementation gate / post-UI QA gate / launch review gate
 
+## Success Standard
+
+- User job:
+- Winning angle:
+- Launch constraint:
+
+## Evidence Log
+
+- Evidence used:
+- Decisions made:
+- Implementation implications:
+- Deferred items:
+
 ## Gate Dashboard
 
 | Gate | Status | Evidence | Blocker / next action |
