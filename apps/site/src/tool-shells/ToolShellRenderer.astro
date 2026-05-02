@@ -1,0 +1,39 @@
+---
+import ToolRenderer from '../components/ToolRenderer.astro';
+import type { SiteContext } from '@factory/site-core';
+
+interface Props {
+  ctx: SiteContext;
+  locale: string;
+  variant: string;
+}
+
+const { ctx, locale, variant } = Astro.props;
+const toolId = ctx.siteConfig.primaryTool;
+const toolLabel = ctx.siteConfig.brandName;
+const shellVariant = variant || 'card';
+
+const shellCopyByVariant: Record<string, { eyebrow: string; title: string }> = {
+  dashboard: { eyebrow: 'Live metrics', title: 'Start the test' },
+  dropzone: { eyebrow: 'Archivo', title: 'Sube una imagen' },
+  'elegant-workbench': { eyebrow: 'Live preview', title: 'Write in cursive' },
+  'neon-workbench': { eyebrow: 'Glitch lab', title: 'Distort the text' },
+  'solver-panel': { eyebrow: 'Word search', title: 'Solve the letters' },
+  worksheet: { eyebrow: 'Practice sheet', title: 'Explore the alphabet' },
+  'course-panel': { eyebrow: 'Lesson mode', title: 'Practice deliberately' },
+  'paragraph-panel': { eyebrow: 'Paragraph library', title: 'Type a paragraph' },
+  certificate: { eyebrow: 'Assessment', title: 'Complete the online test' },
+  'editor-panel': { eyebrow: 'Éditeur', title: 'Vérifie un texte court' }
+};
+
+const copy = shellCopyByVariant[shellVariant] ?? { eyebrow: 'Tool', title: toolLabel };
+---
+<div class={`tool-shell tool-shell-v2 tool-shell-v2--${shellVariant}`} data-tool-shell={shellVariant} data-tool={toolId}>
+  <div class="tool-shell-v2__chrome" aria-hidden="true">
+    <span>{copy.eyebrow}</span>
+    <strong>{copy.title}</strong>
+  </div>
+  <div class="tool-shell-v2__body">
+    <ToolRenderer ctx={ctx} locale={locale} />
+  </div>
+</div>

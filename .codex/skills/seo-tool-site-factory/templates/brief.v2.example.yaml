@@ -56,3 +56,12 @@ qualityBar:
   contentMustBeKeywordSpecific: true
   designDirectionRequired: true
   designReviewRequired: true
+
+decisionFrame:
+  userJob: ""
+  winningAngle: ""
+  launchConstraint: ""
+  evidenceUsed: []
+  decisionsMade: []
+  implementationImplications: []
+  deferredItems: []

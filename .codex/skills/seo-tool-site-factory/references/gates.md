@@ -8,7 +8,7 @@ Use this reference when a task is close to crossing from research into implement
 research-only: create/update research files only; do not edit implementation files.
 design-only: create/update design direction and plan review only; do not edit implementation files.
 plan-only: legacy alias for research-only plus build plan; do not edit implementation files.
-implement: complete gates, then edit site pack, tool logic, and UI.
+implement: complete research, design, implementation, post-UI QA, trace, and launch-review gates for the selected site; stop blocked phases instead of silently downgrading.
 post-ui-review: review implemented UI with browser/design/QA evidence; fix only if explicitly allowed.
 audit: inspect existing site/research and report gaps; edit only if explicitly asked.
 launch-review: verify launch readiness; do not enable indexing unless explicitly approved.
@@ -50,6 +50,21 @@ Phase rules:
 
 Research written after implementation starts is supporting documentation, not evidence that the implementation gate was satisfied before editing.
 
+Strict gate rules:
+
+- A phase passes only when required evidence exists and no blocking `Deferred:` item remains.
+- `Deferred:` means the phase is blocked unless the user explicitly approves bypassing that gate for this run.
+- A bypassed gate must be recorded as `BYPASSED_BY_USER`; do not mark the affected status as `READY`.
+- Do not start the next phase while the current phase is `BLOCKED`.
+
+Before implementation writes, record:
+
+```text
+UI scope: no-ui-change | copy-only | config-only | reused-existing-ui | shared-ui-change | new-ui-change
+```
+
+`shared-ui-change` and `new-ui-change` require design evidence plus post-implementation browser/interaction evidence before implementation completion. `reused-existing-ui` still requires a browser task-path check for the selected site.
+
 Workflow audit commands:
 
 ```bash
@@ -66,7 +81,7 @@ Implementation status: READY / BLOCKED / BYPASSED_BY_USER
 Launch status: DRAFT_ONLY / READY_FOR_REVIEW / READY_TO_INDEX
 ```
 
-Claims without evidence do not satisfy gates. Evidence can be captured rows, attempted URLs, screenshots/artifacts, command output summaries, or report paths.
+Claims without evidence do not satisfy gates. Evidence can be captured rows, attempted URLs, screenshots/artifacts, command output summaries, or report paths. A deferred evidence item is not evidence of completion.
 
 ## Bing Webmaster Capture Status
 
@@ -131,19 +146,19 @@ Launch readiness:
 Scoring:
 
 - `Research readiness`: 10 means Bing top 5 captured, all research files keyword-specific, no deferred blocker; 7 means usable fallback with evidence; 0-3 means not attempted or mostly placeholders.
-- `Design specificity`: 10 means visual direction, states, mobile behavior, and differentiation are explicit enough to implement; 7 means usable with deferred polish; 0-3 means generic or missing.
+- `Design specificity`: 10 means visual direction, states, mobile behavior, and differentiation are explicit enough to implement; 7 means usable with only non-blocking polish notes; 0-3 means generic or missing.
 - `Launch readiness`: 10 means validation, SEO, performance, UI audit, post-UI design review, and interaction QA pass; 7 means draft is reviewable with minor non-launch blockers; 0-3 means draft-only or blocked.
 
 Caps:
 
 - If Bing status is `blocked-with-evidence`, `Research readiness` must be `<= 7`.
 - If Bing status is `not-attempted`, `Research readiness` must be `<= 3`.
-- If meaningful UI work is planned and pre-implementation `plan-design-review` is missing or deferred, `Design specificity` must be `<= 5`.
-- If meaningful UI work has been implemented and there is no browser/screenshot evidence, `Launch readiness` must be `<= 5`.
+- If meaningful UI work is planned and pre-implementation `plan-design-review` is missing or deferred, implementation is blocked unless the user explicitly approves bypass.
+- If meaningful UI work has been implemented and there is no browser/screenshot evidence, `Implementation status` must be `BLOCKED` or `BYPASSED_BY_USER`.
 - For a new UI-bearing site, if post-UI `gstack-design-review` was not run after implementation, `Launch readiness` must be `<= 4`.
-- If UI interactions changed and neither `gstack-qa` nor `gstack-qa-only` was run, `Launch readiness` must be `<= 5`.
-- If both post-UI design review and interaction QA are deferred, `Launch status` must remain `DRAFT_ONLY`.
-- Deferred visual/browser QA is allowed for draft implementation only. It cannot support `READY_TO_INDEX`.
+- If UI interactions changed and neither `gstack-qa`, `gstack-qa-only`, nor an equivalent browser interaction path was run and recorded, `Implementation status` must be `BLOCKED` or `BYPASSED_BY_USER`.
+- If required post-UI design review or interaction QA is deferred, `Implementation status` must be `BLOCKED` or `BYPASSED_BY_USER` and `Launch status` must remain `DRAFT_ONLY`.
+- Deferred visual/browser QA blocks implementation completion unless explicitly bypassed by the user. It cannot support `READY`, `READY_FOR_REVIEW`, or `READY_TO_INDEX`.
 
 ## Research Completion Quality
 
@@ -154,7 +169,7 @@ Do not count these as completed research:
 - Placeholder text from a template
 - Empty tables
 - Generic tool-site claims that could apply to any keyword
-- `Deferred:` notes without blocker, missing evidence, impact, and next action
+- Any unresolved `Deferred:` note; deferred notes must include blocker, missing evidence, impact, and next action
 - Scores that are not supported by evidence
 - Design reviews written before any design plan exists
 - Post-UI design reviews written before UI implementation
@@ -168,7 +183,7 @@ Implementation implications:
 Deferred items:
 ```
 
-The exact headings may vary, but the information must be present in the research set before implementation starts.
+The exact headings may vary, but the information must be present in the research set before implementation starts. Any unresolved `Deferred:` item blocks the phase unless the user explicitly approves bypass.
 
 ## Browser And Screenshot Evidence
 
@@ -186,7 +201,7 @@ Fixes applied:
 Remaining issues:
 ```
 
-If screenshots or browser tooling are unavailable, record the blocker as `Deferred:` and cap `Launch readiness <= 5`. A deferred browser review cannot support `READY_TO_INDEX`.
+If screenshots or browser tooling are unavailable, record the blocker as `Deferred:`, set implementation status to `BLOCKED`, and stop unless the user explicitly approves bypass. A deferred browser review cannot support `READY`, `READY_FOR_REVIEW`, or `READY_TO_INDEX`.
 
 ## Research Consumption Trace
 
@@ -214,9 +229,11 @@ Required coverage:
 - Design direction and design review decisions
 - Privacy and analytics
 - Performance and validation
-- Unconsumed or deferred research
+- Unconsumed research and any blocked required evidence
 
-Do not call implementation complete if this file is missing, still pending, or only contains a generic summary.
+Do not call implementation complete if this file is missing, still pending, only contains a generic summary, or records deferred required evidence.
+
+`Trace status: complete` requires completed validation evidence for every changed implementation surface. For UI-bearing work, that includes post-implementation browser/design evidence and interaction evidence when interactions changed.
 
 `pnpm site trace-audit <site-id>` requires:
 
@@ -225,6 +242,8 @@ Trace status: complete
 ```
 
 `Trace status: deferred` does not satisfy implementation completion or launch review.
+
+Do not write `Trace status: complete` when required UI design, browser screenshots, interaction QA, command validation, or affected-site validation is deferred.
 
 ## Scope Drift Detection
 
@@ -286,6 +305,13 @@ If `site.config.yaml` has `indexing.allowIndex: true`, `launch-review.md` must r
 - `repair-gate`: make targeted fixes for failed gates. Keep changes scoped to the failing gate and re-run the matching audit command.
 - `implement`: may include direct fixes while building, but still must pass post-UI review before completion.
 
+## Batch Work Rules
+
+- Batch work does not weaken gates. Complete every phase per site.
+- Do not use screenshots, QA, trace, or launch-review evidence from one site to satisfy another site.
+- If the batch cannot be completed fully, finish one site through all required gates and leave remaining sites unchanged or explicitly `BLOCKED`.
+- Run `pnpm ops report` after adding or changing multiple sites.
+
 ## Hard Stops
 
 - STOP: In `research-only`, `design-only`, `plan-only`, `audit`, and `launch-review`, do not edit implementation files unless the user changes the mode.
@@ -294,11 +320,13 @@ If `site.config.yaml` has `indexing.allowIndex: true`, `launch-review.md` must r
 - STOP: Do not continue to implementation when Bing status is `blocked-with-evidence`, unless the user explicitly approves fallback implementation or code-only work.
 - STOP: Do not treat research as complete when only `competitor-research.md` changed.
 - STOP: Do not start implementation with `Research readiness < 7` unless the user explicitly approves fallback/code-only implementation.
-- STOP: Do not implement visual UI before `design-direction.md` and pre-implementation `design-review.md` exist, unless explicitly deferred with a reason and the task is code-only.
-- STOP: Do not call UI implementation complete after rendering alone. Record design-review/QA/benchmark results or explicit `Deferred:` reasons.
+- STOP: Do not begin the next phase while the current phase has unresolved blockers or deferred required evidence.
+- STOP: Do not implement visual UI before `design-direction.md` and pre-implementation `design-review.md` exist and pass, unless explicitly bypassed by the user for code-only work.
+- STOP: Do not call UI implementation complete after rendering alone. Record post-implementation browser/design evidence, required interaction QA, and benchmark evidence.
 - STOP: Do not call post-UI design review complete without post-implementation visual evidence.
 - STOP: Do not call implementation complete without an updated research consumption trace after non-trivial implementation changes.
+- STOP: Do not write `Trace status: complete` when required UI design, browser screenshots, interaction QA, command validation, or affected-site validation is deferred.
 - STOP: Do not claim review-ready or launch-ready without `launch-review.md` and `pnpm site launch-review <site-id>` evidence.
 - STOP: Do not score `Launch readiness > 4` for a new UI-bearing site without a completed post-UI `gstack-design-review`.
-- STOP: Do not score `Launch readiness > 5` after interaction changes without completed `gstack-qa` or `gstack-qa-only`.
+- STOP: Do not set `Implementation status: READY` after interaction changes without completed `gstack-qa`, `gstack-qa-only`, or an equivalent browser interaction path.
 - STOP: Do not enable indexing or call a site launch-ready until validation has no P0 issues and launch status is explicitly `READY_TO_INDEX`.

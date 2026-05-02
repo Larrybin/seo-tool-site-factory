@@ -2,8 +2,13 @@ schemaVersion: 1
 name: typing-test-online
 colors:
   primary: "#0f172a"
-radius: 18px
+  background: "#eef3f7"
+  surface: "#ffffff"
+  accent: "#256f6c"
+radius: 12px
 layout: tool-first
+density: compact
+surface: panels
 adLayout:
   avoidPrimaryActions: true
   disableOnToolResultPanel: true

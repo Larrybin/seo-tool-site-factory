@@ -9,16 +9,25 @@ home:
       variant: test-setup
       props:
         eyebrow: Online typing test
-        badges: [Timed test, Results, Certificate-style summary]
+        description: Start a timed typing test in your browser and review your speed, accuracy, and errors as soon as you finish.
+        badges: [60 second test, WPM and accuracy, No login]
     - type: tool
       variant: certificate
+    - type: examples
+      variant: compact
+      props:
+        title: Good moments to run a typing test
+        items:
+          - Warm up before a writing session with a 15 second check.
+          - Run a 60 second test before practicing a harder passage.
+          - Compare accuracy before and after switching keyboards.
     - type: howItWorks
       variant: formal-steps
       props:
         steps:
-          - Set up the test duration.
-          - Complete the typing test without switching prompts.
-          - Review a clear result summary after finishing.
+          - Choose a duration or keep the default 60 second test.
+          - Type the prompt exactly as shown while the timer runs.
+          - Review WPM, CPM, accuracy, and errors, then reset for another run.
     - type: content
       variant: card
     - type: faq

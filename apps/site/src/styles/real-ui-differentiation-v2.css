@@ -1,0 +1,402 @@
+/* Real UI differentiation v2.
+   This file adds recipe-level page architecture, component-level block variants,
+   and tool-shell variants on top of the original visual recipe CSS. */
+
+.recipe-layout {
+  isolation: isolate;
+}
+
+.recipe-zone {
+  position: relative;
+}
+
+.recipe-zone--performance-above-fold,
+.recipe-zone--file-workbench,
+.recipe-zone--solver-grid,
+.recipe-zone--course-shell,
+.recipe-zone--editorial-library,
+.recipe-zone--writing-editor {
+  display: grid;
+  gap: clamp(18px, 3vw, 34px);
+}
+
+.recipe-zone--performance-above-fold {
+  grid-template-columns: minmax(0, 1.05fr) minmax(380px, .95fr);
+  align-items: start;
+}
+
+.recipe-zone--performance-above-fold .page-block--hero {
+  min-width: 0;
+}
+
+.recipe-zone--performance-above-fold .page-block--tool {
+  position: sticky;
+  top: 88px;
+  z-index: 1;
+}
+
+.recipe-zone--performance-support {
+  display: grid;
+  grid-template-columns: minmax(260px, .85fr) minmax(0, 1.15fr);
+  gap: clamp(20px, 3vw, 38px);
+  align-items: start;
+}
+
+.recipe-zone--performance-bottom {
+  display: grid;
+  gap: 10px;
+}
+
+.recipe-layout--file-drop-studio .recipe-zone--file-workbench {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.recipe-layout--file-drop-studio .page-block--privacyNote {
+  padding-top: 0;
+}
+
+.recipe-zone--file-education {
+  display: grid;
+  grid-template-columns: minmax(280px, .85fr) minmax(0, 1.15fr);
+  gap: clamp(20px, 4vw, 42px);
+  align-items: start;
+}
+
+.recipe-layout--elegant-generator .recipe-zone--elegant-workbench {
+  max-width: 1060px;
+  margin: 0 auto;
+}
+
+.recipe-zone--elegant-reading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(320px, .9fr);
+  gap: clamp(20px, 4vw, 48px);
+  align-items: start;
+}
+
+.recipe-layout--glitch-playground .recipe-zone--glitch-secondary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, .7fr);
+  gap: clamp(20px, 4vw, 44px);
+}
+
+.recipe-layout--glitch-playground .recipe-zone--glitch-content {
+  display: grid;
+  grid-template-columns: minmax(260px, .8fr) minmax(0, 1fr) minmax(300px, .8fr);
+  gap: 18px;
+}
+
+.recipe-zone--solver-search {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.recipe-zone--solver-grid {
+  grid-template-columns: 320px minmax(0, 1fr);
+  align-items: start;
+}
+
+.recipe-aside {
+  min-width: 0;
+}
+
+.recipe-aside--solver,
+.recipe-aside--course,
+.recipe-aside--paragraphs,
+.recipe-aside--editor {
+  position: sticky;
+  top: 86px;
+}
+
+.recipe-zone--worksheet-chart {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.recipe-zone--worksheet-practice {
+  display: grid;
+  grid-template-columns: minmax(260px, .9fr) minmax(0, 1.1fr);
+  gap: clamp(20px, 4vw, 44px);
+  align-items: start;
+}
+
+.recipe-zone--course-shell {
+  grid-template-columns: minmax(280px, .55fr) minmax(0, 1.45fr);
+  align-items: start;
+}
+
+.recipe-zone--course-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, .65fr);
+  gap: clamp(20px, 4vw, 44px);
+}
+
+.recipe-zone--editorial-library {
+  grid-template-columns: minmax(0, 1.25fr) minmax(320px, .75fr);
+  align-items: start;
+}
+
+.recipe-zone--assessment-setup {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.recipe-zone--assessment-body {
+  display: grid;
+  grid-template-columns: minmax(260px, .8fr) minmax(0, 1.2fr) minmax(300px, .8fr);
+  gap: 18px;
+}
+
+.recipe-zone--writing-editor {
+  grid-template-columns: minmax(0, 1.25fr) minmax(320px, .75fr);
+  align-items: start;
+}
+
+.block-variant {
+  --block-shadow: 0 18px 44px rgba(15, 23, 42, .08);
+}
+
+.hero-copy {
+  min-width: 0;
+}
+
+.hero-art {
+  display: grid;
+  gap: 10px;
+  align-content: center;
+  justify-items: start;
+  border-radius: var(--factory-radius);
+  min-height: 170px;
+  padding: 24px;
+  background: color-mix(in srgb, var(--factory-primary) 10%, #ffffff);
+  box-shadow: var(--block-shadow);
+  color: color-mix(in srgb, var(--factory-primary) 72%, #111827);
+}
+
+.hero-art strong {
+  font-size: clamp(1.3rem, 3vw, 2.1rem);
+}
+
+.hero-art--metric {
+  background: #181512;
+  color: #fff7ed;
+}
+
+.hero-art--metric strong {
+  color: #fbbf24;
+}
+
+.hero-art--file {
+  justify-items: center;
+  border: 2px dashed rgba(15, 118, 110, .38);
+  background: #ecfdf5;
+  color: #0f766e;
+}
+
+.hero-art--script {
+  justify-items: center;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: clamp(1.8rem, 4vw, 3.6rem);
+  background: #fff7f1;
+  color: #7c2d12;
+}
+
+.hero-art--glitch {
+  background: #160707;
+  color: #fca5a5;
+  text-shadow: 0 0 18px rgba(248, 113, 113, .55);
+}
+
+.hero-art--search {
+  background: #f8fafc;
+  color: #0f172a;
+  border: 1px solid #dbe3ef;
+}
+
+.hero-art--alphabet {
+  grid-template-columns: repeat(3, 1fr);
+  justify-items: center;
+  background: #fffdf7;
+  color: #92400e;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+}
+
+.hero-art--lesson,
+.hero-art--library,
+.hero-art--certificate,
+.hero-art--editor {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, .09);
+}
+
+.tool-shell-v2 {
+  overflow: hidden;
+}
+
+.tool-shell-v2__chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(148, 163, 184, .22);
+}
+
+.tool-shell-v2__chrome span {
+  color: var(--factory-primary);
+  font-size: .78rem;
+  font-weight: 900;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.tool-shell-v2__chrome strong {
+  color: inherit;
+  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+}
+
+.tool-shell-v2--dashboard {
+  border: 1px solid rgba(24, 21, 18, .1);
+  background: #fffdf8;
+  box-shadow: 0 28px 80px rgba(24, 21, 18, .11);
+}
+
+.tool-shell-v2--dropzone {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.tool-shell-v2--dropzone .tool-shell-v2__chrome {
+  display: none;
+}
+
+.tool-shell-v2--elegant-workbench {
+  border-color: rgba(124, 45, 18, .13);
+  background: linear-gradient(135deg, #fffdf9, #fff7f1);
+  box-shadow: 0 34px 90px rgba(124, 45, 18, .13);
+}
+
+.tool-shell-v2--neon-workbench {
+  color: #fff7ed;
+  border-color: rgba(248, 113, 113, .22);
+  background: linear-gradient(135deg, #140708, #1f1110 56%, #08110f);
+  box-shadow: 0 24px 70px rgba(69, 10, 10, .34);
+}
+
+.tool-shell-v2--solver-panel {
+  border: 1px solid #dbe3ef;
+  background: #ffffff;
+}
+
+.tool-shell-v2--worksheet {
+  border: 1px solid #efe2c6;
+  background: #fffdf7;
+}
+
+.tool-shell-v2--course-panel {
+  border: 1px solid #dbeafe;
+  background: linear-gradient(135deg, #eff6ff, #ffffff);
+}
+
+.tool-shell-v2--paragraph-panel {
+  border: 1px solid #e7dcc5;
+  background: #fffdf8;
+}
+
+.tool-shell-v2--certificate {
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  box-shadow: 0 12px 0 rgba(15, 23, 42, .05), 0 26px 58px rgba(15, 23, 42, .08);
+}
+
+.tool-shell-v2--editor-panel {
+  border: 1px solid #cbd5e1;
+  background: linear-gradient(135deg, #ffffff, #f8fafc);
+}
+
+.page-block--faq-cards .faq-card,
+.page-block--faq-split .faq-card,
+.page-block--faq-simple .faq-card,
+.page-block--faq-compact-dark .faq-card {
+  border-radius: calc(var(--factory-radius) + 4px);
+}
+
+.page-block--faq-cards .faq-card h2,
+.page-block--faq-split .faq-card h2,
+.page-block--faq-simple .faq-card h2 {
+  margin-top: 0;
+}
+
+.page-block--faq-compact-dark .faq-card {
+  color: #fff7ed;
+  background: rgba(255,255,255,.065);
+  border-color: rgba(255,255,255,.14);
+}
+
+.example-grid--typography-gallery,
+.example-grid--copyable-grid,
+.example-grid--learning-cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.example-grid--editorial-list,
+.example-grid--result-list {
+  grid-template-columns: 1fr;
+}
+
+.example-grid--result-list .example-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.privacy-panel--badge-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-style: dashed;
+}
+
+.privacy-panel--badge-row strong {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 920px) {
+  .recipe-zone--performance-above-fold,
+  .recipe-zone--performance-support,
+  .recipe-zone--file-education,
+  .recipe-zone--elegant-reading,
+  .recipe-layout--glitch-playground .recipe-zone--glitch-secondary,
+  .recipe-layout--glitch-playground .recipe-zone--glitch-content,
+  .recipe-zone--solver-grid,
+  .recipe-zone--worksheet-practice,
+  .recipe-zone--course-shell,
+  .recipe-zone--course-content,
+  .recipe-zone--editorial-library,
+  .recipe-zone--assessment-body,
+  .recipe-zone--writing-editor {
+    grid-template-columns: 1fr;
+  }
+
+  .recipe-zone--performance-above-fold .page-block--tool,
+  .recipe-aside--solver,
+  .recipe-aside--course,
+  .recipe-aside--paragraphs,
+  .recipe-aside--editor {
+    position: static;
+  }
+
+  .example-grid--typography-gallery,
+  .example-grid--copyable-grid,
+  .example-grid--learning-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-art {
+    min-height: auto;
+  }
+}

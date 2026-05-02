@@ -41,7 +41,10 @@ The interface must help users complete the main task immediately while making th
 - Decoration level:
 - Tone:
 - What users should notice first:
+- What users should click first:
+- What must remain visible in the first viewport:
 - What should feel different from competitors:
+- Decorative ideas intentionally rejected because they would compete with the tool:
 
 ## 4. Typography
 
@@ -84,7 +87,20 @@ Cards should be used for repeated items, modals, or genuinely framed tools. Avoi
 - Above-the-fold composition:
 - Related content placement:
 
-## 8. Tool Workbench Pattern
+## 8. Tool-First Viewport Contract
+
+- Is this page task-first utility UI? yes / no
+- Largest visual entity in first viewport:
+- Why that entity is the tool instead of the headline:
+- Primary input visible immediately on desktop: yes / no
+- Primary action visible immediately on desktop: yes / no
+- Primary input visible in the early 390px viewport: yes / no
+- Primary action visible in the early 390px viewport: yes / no
+- Decorative elements allowed in first viewport:
+- Decorative elements intentionally excluded from first viewport:
+- Failure condition that would mean this design reads like a landing page instead of a tool:
+
+## 9. Tool Workbench Pattern
 
 - Input placement:
 - Output placement:
@@ -94,15 +110,16 @@ Cards should be used for repeated items, modals, or genuinely framed tools. Avoi
 - Example entry points:
 - Privacy note placement:
 
-## 9. Mobile Design
+## 10. Mobile Design
 
 - 375-390px layout:
 - Touch target rules:
 - Input/output comparison:
 - Sticky controls:
 - Long result behavior:
+- What users encounter before the first interaction target:
 
-## 10. Motion
+## 11. Motion
 
 - Motion level:
 - Page-load behavior:
@@ -110,7 +127,7 @@ Cards should be used for repeated items, modals, or genuinely framed tools. Avoi
 - Copy/success feedback:
 - Reduced motion behavior:
 
-## 11. Accessibility
+## 12. Accessibility
 
 - Focus treatment:
 - Label strategy:
@@ -118,7 +135,7 @@ Cards should be used for repeated items, modals, or genuinely framed tools. Avoi
 - Contrast requirements:
 - Keyboard path:
 
-## 12. Anti-Template Constraints
+## 13. Anti-Template Constraints
 
 This site must avoid:
 
@@ -127,15 +144,19 @@ This site must avoid:
 - Purple/blue gradient defaults.
 - Same block rhythm as other factory sites.
 - Copy that describes design instead of the user's task.
+- Oversized hero typography that visually outranks the tool.
+- Floating decorative side cards or note cards that compete with the input area.
+- Equal visual weight between branding copy and task UI.
+- Mobile first screens that show atmosphere before obvious interaction.
 
-## 13. Differentiation From Existing Factory Sites
+## 14. Differentiation From Existing Factory Sites
 
 | Existing site | Similarity risk | Required difference |
 |---|---|---|
 |  |  |  |
 |  |  |  |
 
-## 14. Design Skill Decisions
+## 15. Design Skill Decisions
 
 ### Design consultation
 
@@ -155,8 +176,9 @@ This site must avoid:
 - Approved direction:
 - Why this direction is better for the keyword:
 - What must not change during frontend implementation:
+- What must not outrank the tool during frontend implementation:
 
-## 14. Approved References
+## 16. Approved References
 
 - Mockup / board path:
 - Chosen variant:

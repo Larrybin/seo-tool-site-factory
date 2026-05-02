@@ -1,0 +1,21 @@
+---
+import AdSlot from '../../components/AdSlot.astro';
+import type { ContentDocument, LayoutBlock, SiteContext } from '@factory/site-core';
+
+interface Props {
+  ctx: SiteContext;
+  locale: string;
+  home: ContentDocument;
+  block: LayoutBlock;
+  zone?: string;
+}
+
+const { ctx, block, zone = 'main' } = Astro.props;
+const variant = block.variant || 'standard';
+const placement = typeof block.props?.placement === 'string' ? block.props.placement : 'afterTool';
+---
+<section class={`page-block page-block--adSlot page-block--adSlot-${variant} block-variant block-variant--adSlot-${variant}`} data-block="adSlot" data-variant={variant} data-zone={zone}>
+  <div class="container block-inner">
+    <AdSlot ctx={ctx} placement={placement} />
+  </div>
+</section>

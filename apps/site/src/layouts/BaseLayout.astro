@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/ui-differentiation.css';
+import '../styles/real-ui-differentiation-v2.css';
 import VerificationMeta from '../components/integrations/VerificationMeta.astro';
 import AnalyticsScripts from '../components/integrations/AnalyticsScripts.astro';
 import AdProviderScripts from '../components/integrations/AdProviderScripts.astro';
@@ -48,6 +49,7 @@ const chromeCopy = locale === 'es'
     <title>{seo.title}</title>
     <meta name="description" content={seo.description} />
     <link rel="canonical" href={seo.canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {seo.noindex && <meta name="robots" content="noindex,nofollow" />}
     {seo.alternates.map((alt) => (
       <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
@@ -82,7 +84,6 @@ const chromeCopy = locale === 'es'
         </a>
         <nav class="nav" aria-label={chromeCopy.navLabel}>
           <a href={seo.homeUrl}>{chromeCopy.home}</a>
-          <LanguageSwitcher ctx={ctx} locale={locale} />
         </nav>
       </div>
     </header>
@@ -90,8 +91,9 @@ const chromeCopy = locale === 'es'
       <slot />
     </main>
     <footer class={`footer footer--${ctx.layoutConfig.chrome.footerVariant}`}>
-      <div class="container">
+      <div class="container footer-inner">
         <p>© {new Date().getFullYear()} {ctx.siteConfig.brandName}. {chromeCopy.footer}</p>
+        <LanguageSwitcher ctx={ctx} locale={locale} />
       </div>
     </footer>
   </body>

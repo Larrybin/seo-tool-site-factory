@@ -19,8 +19,8 @@ indexing:
   allowIndex: false
 primaryTool: typing-test-online
 seo:
-  defaultTitle: Typing Test Online
-  defaultDescription: Take a simple online typing test and review WPM, accuracy, and errors.
+  defaultTitle: Typing Test Online - Fast WPM and Accuracy Check
+  defaultDescription: Take a fast typing test online, measure WPM, CPM, accuracy, and errors, and reset for another timed run without logging in.
   xDefaultLocale: en
   structuredData:
     - WebSite

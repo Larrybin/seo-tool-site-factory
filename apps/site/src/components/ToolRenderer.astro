@@ -8,11 +8,9 @@ const { ctx, locale } = Astro.props;
 const toolId = ctx.siteConfig.primaryTool;
 const toolConfig = ctx.toolConfig;
 ---
-<section class="tool-shell" aria-label="Interactive tool">
-  {selectedToolMeta.toolId === toolId && (
-    <SelectedToolRenderer locale={locale} config={toolConfig} />
-  )}
-  {selectedToolMeta.toolId !== toolId && (
-    <div class="error">Generated tool renderer is for <strong>{selectedToolMeta.toolId}</strong>, but this page needs <strong>{toolId}</strong>.</div>
-  )}
-</section>
+{selectedToolMeta.toolId === toolId && (
+  <SelectedToolRenderer locale={locale} config={toolConfig} />
+)}
+{selectedToolMeta.toolId !== toolId && (
+  <div class="error">Generated tool renderer is for <strong>{selectedToolMeta.toolId}</strong>, but this page needs <strong>{toolId}</strong>.</div>
+)}

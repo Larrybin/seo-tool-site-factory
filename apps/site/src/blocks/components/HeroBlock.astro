@@ -1,0 +1,108 @@
+---
+import type { ContentDocument, LayoutBlock, SiteContext } from '@factory/site-core';
+
+interface Props {
+  ctx: SiteContext;
+  locale: string;
+  home: ContentDocument;
+  block: LayoutBlock;
+  zone?: string;
+}
+
+const { ctx, home, block, zone = 'main' } = Astro.props;
+const variant = block.variant || 'simple';
+
+function propString(name: string, fallback = ''): string {
+  const value = block.props?.[name];
+  return typeof value === 'string' ? value : fallback;
+}
+
+function propList(name: string, fallback: string[] = []): string[] {
+  const value = block.props?.[name];
+  return Array.isArray(value) ? value.map((item) => String(item)) : fallback;
+}
+
+const title = propString('title', home.frontmatter.title);
+const description = propString('description', home.frontmatter.description);
+const eyebrow = propString('eyebrow');
+const badges = propList('badges');
+const className = `page-block page-block--hero page-block--hero-${variant} block-variant block-variant--hero-${variant}`;
+---
+<section class={className} data-block="hero" data-variant={variant} data-zone={zone}>
+  <div class="container block-inner">
+    <div class="hero-copy">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1>{title}</h1>
+      <p class="hero-lead">{description}</p>
+      {badges.length > 0 && (
+        <div class="badge-row">
+          {badges.map((badge) => <span class="badge">{badge}</span>)}
+        </div>
+      )}
+    </div>
+
+    {variant === 'metric' && (
+      <aside class="hero-art hero-art--metric" aria-hidden="true">
+        <span>60s</span>
+        <strong>WPM</strong>
+        <span>Accuracy</span>
+      </aside>
+    )}
+
+    {variant === 'upload' && (
+      <aside class="hero-art hero-art--file" aria-hidden="true">
+        <span class="file-corner"></span>
+        <strong>PNG</strong>
+      </aside>
+    )}
+
+    {variant === 'elegant' && (
+      <aside class="hero-art hero-art--script" aria-hidden="true">
+        <span>𝒞𝓊𝓇𝓈𝒾𝓋𝑒</span>
+      </aside>
+    )}
+
+    {variant === 'dramatic' && (
+      <aside class="hero-art hero-art--glitch" aria-hidden="true">
+        <span>g̴l̷i̶t̷c̶h̴</span>
+      </aside>
+    )}
+
+    {variant === 'search' && (
+      <aside class="hero-art hero-art--search" aria-hidden="true">
+        <span>letters</span>
+        <strong>listen → silent</strong>
+      </aside>
+    )}
+
+    {variant === 'alphabet-chart' && (
+      <aside class="hero-art hero-art--alphabet" aria-hidden="true">
+        <span>Aa</span><span>Bb</span><span>Cc</span>
+      </aside>
+    )}
+
+    {variant === 'lesson' && (
+      <aside class="hero-art hero-art--lesson" aria-hidden="true">
+        <span>Home row</span><span>Top row</span><span>Weak keys</span>
+      </aside>
+    )}
+
+    {variant === 'library' && (
+      <aside class="hero-art hero-art--library" aria-hidden="true">
+        <span>Short</span><span>Medium</span><span>Long</span>
+      </aside>
+    )}
+
+    {variant === 'test-setup' && (
+      <aside class="hero-art hero-art--certificate" aria-hidden="true">
+        <span>Result</span><strong>WPM 62</strong><span>Accuracy 96%</span>
+      </aside>
+    )}
+
+    {variant === 'editor' && (
+      <aside class="hero-art hero-art--editor" aria-hidden="true">
+        <span>Texte</span><strong>Suggestions</strong>
+      </aside>
+    )}
+  </div>
+</section>

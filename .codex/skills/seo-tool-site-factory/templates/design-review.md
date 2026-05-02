@@ -93,7 +93,18 @@ What would make this a 10/10:
 | SEO content sequence |  |  |  |
 | Related links |  |  |  |
 
-## 6. Interaction States
+## 6. Tool-First Verdict
+
+- Does the first screen look like a tool or a landing page?
+- Is the tool container the dominant visual object? yes / no
+- If no, which element incorrectly dominates?
+- Can the user start the main task without reading body copy? yes / no
+- Is the primary action visually stronger than decorative or secondary elements? yes / no
+- On 390px mobile, does the user encounter the interaction start before non-essential flourish? yes / no
+- If all decorative elements were removed, would usability improve? yes / no
+- If yes, what should be removed or weakened?
+
+## 7. Interaction States
 
 | Feature | Empty | Input | Loading / long input | Error | Success |
 |---|---|---|---|---|---|
@@ -101,7 +112,7 @@ What would make this a 10/10:
 | Copy action |  |  |  |  |  |
 | Example chips |  |  |  |  |  |
 
-## 7. User Journey
+## 8. User Journey
 
 | Step | User does | User should feel | Design support |
 |---|---|---|---|
@@ -111,18 +122,19 @@ What would make this a 10/10:
 | 4 | Copies or uses result |  |  |
 | 5 | Reads extra guidance if needed |  |  |
 
-## 8. First Viewport And Responsive Findings
+## 9. First Viewport And Responsive Findings
 
 | Check | Desktop result | 390px mobile result | Fix required |
 |---|---|---|---|
 | Tool visible before excessive scroll |  |  |  |
+| Tool is the largest visual entity |  |  |  |
 | Primary input visible |  |  |  |
 | Main action visible |  |  |  |
 | No overlapping text/UI |  |  |  |
 | Result area stable |  |  |  |
 | Content hierarchy clear |  |  |  |
 
-## 9. AI Slop / Template Risk
+## 10. AI Slop / Template Risk
 
 | Risk | Present? | Fix |
 |---|---|---|
@@ -132,15 +144,19 @@ What would make this a 10/10:
 | Purple/blue gradient default |  |  |
 | Reused block rhythm |  |  |
 | Vague marketing copy |  |  |
+| Oversized hero outranking tool |  |  |
+| Floating decorative side card near hero |  |  |
+| Card soup below the fold |  |  |
+| Mobile first screen prioritizes style over action |  |  |
 
-## 10. Design System Alignment
+## 11. Design System Alignment
 
 - Existing `DESIGN.md` used:
 - Cluster design reused:
 - Site-specific deviations:
 - Reason deviations are justified:
 
-## 11. Responsive And Accessibility Review
+## 12. Responsive And Accessibility Review
 
 | Requirement | Decision | Open issue |
 |---|---|---|
@@ -151,29 +167,29 @@ What would make this a 10/10:
 | Screen reader feedback |  |  |
 | Color contrast |  |  |
 
-## 12. Approved Mockups / Boards
+## 13. Approved Mockups / Boards
 
 | Artifact | Path / URL | Decision | Notes |
 |---|---|---|---|
 |  |  |  |  |
 
-## 13. Required Plan Changes Before Implementation
+## 14. Required Plan Changes Before Implementation
 
 -
 
-## 14. Deferred Decisions
+## 15. Deferred Decisions
 
 | Decision | Why deferred | Missing evidence | Impact | Next action |
 |---|---|---|---|---|
 |  |  |  |  |  |
 
-## 15. Post-UI Fix Log
+## 16. Post-UI Fix Log
 
 | Finding | Evidence | Fix applied | Remaining risk |
 |---|---|---|---|
 |  |  |  |  |
 
-## 16. Implementation Notes
+## 17. Implementation Notes
 
 Changes that must be reflected in:
 

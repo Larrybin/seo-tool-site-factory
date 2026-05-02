@@ -11,6 +11,7 @@ apps/site/public/ads.txt
 apps/site/public/*.txt
 apps/site/public/*.xml
 apps/site/public/_headers
+apps/site/public/favicon.svg
 apps/site/public/og-image.svg
 apps/site/public/google*.html
 .env.local

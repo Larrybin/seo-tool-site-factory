@@ -12,6 +12,33 @@ Use the skill at:
 .codex/skills/seo-tool-site-factory/SKILL.md
 ```
 
+## Skill philosophy
+
+This workflow is meant to steer product decisions, not only to generate research files.
+
+Use this mental model:
+
+```text
+Skill = product strategy philosophy + minimal complete workflow + necessary repository facts
+```
+
+In practice that means:
+
+- Start from the user job and SERP gap, not from the existing scaffold.
+- Use research to drive implementation choices; do not write research after the fact to justify code already written.
+- Build the smallest differentiated site that can win the keyword with a clear workflow and strong defaults.
+- Treat each artifact, audit, and browser check as evidence that should change scope, design, or launch readiness.
+- Stop when the site is useful and evidenced, not when every possible feature has been added.
+
+When the next step is unclear, use this loop:
+
+```text
+1. Define success for the keyword and the site.
+2. Choose the fastest move that can validate or improve that outcome.
+3. Read the result as evidence and adjust the plan.
+4. Stop when the success standard is met, or record the blocker clearly.
+```
+
 ## Recommended workflow
 
 ```bash

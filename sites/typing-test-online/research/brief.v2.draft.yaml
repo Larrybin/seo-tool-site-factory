@@ -1,0 +1,115 @@
+schemaVersion: 2
+primaryKeyword: "typing test online"
+category: tester
+
+keywordCluster:
+  - "typing test online"
+  - "online typing test"
+  - "typing test"
+  - "free typing test"
+  - "typing speed test online"
+
+intent:
+  userJob: "Take a web-based typing test and get a result quickly."
+  expectedAction: "Open the test, type the prompt, finish the timer, and read WPM, accuracy, CPM, and errors."
+  primaryIntent: "tool-use"
+  secondaryIntents:
+    - "find a free typing test"
+    - "compare speed against other typing tools"
+    - "use a quick timed warmup before work or exams"
+
+competitorInsights:
+  commonStrengths:
+    - "tool above the fold"
+    - "timed test flow"
+    - "quick result feedback"
+  commonWeaknesses:
+    - "course or leaderboard detours"
+    - "ad or content clutter around the tool"
+    - "weak reset or result clarity"
+  ourOpportunities:
+    - "cleaner first viewport"
+    - "clearer result summary"
+    - "simple local privacy story"
+
+productBoundary:
+  thisSiteIs:
+    - "a browser-based typing test"
+    - "a WPM and accuracy checker"
+    - "a local timed typing tool"
+  thisSiteIsNot:
+    - "a course catalog"
+    - "a leaderboard product"
+    - "a certificate or login dashboard"
+
+requiredFeatures:
+  - "timed typing test"
+  - "WPM, CPM, accuracy, and errors result display"
+  - "duration presets"
+  - "prompt preview"
+  - "clear/reset action"
+  - "visible privacy note"
+
+niceToHaveFeatures:
+  - "finish now action"
+  - "example prompt chips"
+  - "copyable summary"
+
+edgeCases:
+  - empty input
+  - invalid input
+  - mobile use
+  - very long input
+  - Unicode input
+
+design:
+  direction: "quiet assessment console"
+  layoutRecipe: "formal-assessment"
+  visualPersonality: "calm, precise, measurement-focused"
+  typography: "readable sans-serif with stable numerals"
+  colorSystem: "balanced pale surfaces with deep neutral text and restrained accents"
+  density: "comfortable compact"
+  motion: "minimal functional feedback"
+  antiTemplateConstraints:
+    - no generic centered hero plus three feature cards
+    - no decorative icon circles
+    - no default purple or blue gradient system
+    - no poster-style hero that outranks the tool
+  reviewedBeforeImplementation: true
+
+privacy:
+  storesUserInput: false
+  processing: client-only
+  analyticsRawInputAllowed: false
+
+qualityBar:
+  toolAboveFold: true
+  mobileFirst: true
+  noLoginForCoreTask: true
+  noAdsNearPrimaryActions: true
+  contentMustBeKeywordSpecific: true
+  designDirectionRequired: true
+  designReviewRequired: true
+
+decisionFrame:
+  userJob: "Take a web-based typing test and get a result quickly."
+  winningAngle: "a cleaner tool-first typing test with obvious timer, prompt, and result state"
+  launchConstraint: "keep indexing disabled until research, design, implementation, QA, and launch review are complete"
+  evidenceUsed:
+    - "Bing Webmaster keyword research"
+    - "site scaffold files"
+    - "typing island source"
+    - "typing engine source"
+  decisionsMade:
+    - "standalone site confirmed"
+    - "first five Bing competitors recorded"
+    - "quiet assessment-console direction chosen"
+  implementationImplications:
+    - "keep the test dominant"
+    - "keep the flow local"
+    - "keep result states readable and simple"
+  deferredItems:
+    - "implementation"
+    - "browser QA"
+    - "performance validation"
+    - "launch review"
