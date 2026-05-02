@@ -42,6 +42,15 @@ function generatedOgImage(ctx: SiteContext): string {
 </svg>`;
 }
 
+function generatedFavicon(ctx: SiteContext): string {
+  const primary = ctx.themeConfig.colors?.primary ?? '#2563eb';
+  const initial = escapeXml(ctx.siteConfig.brandName.slice(0, 1).toUpperCase() || 'T');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="${primary}"/>
+  <text x="32" y="42" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="34" font-weight="800" fill="#ffffff">${initial}</text>
+</svg>`;
+}
+
 function headersFile(): string {
   return `/_astro/*
   Cache-Control: public, max-age=31536000, immutable
@@ -58,6 +67,9 @@ function headersFile(): string {
 /ads.txt
   Cache-Control: public, max-age=3600
 
+/favicon.svg
+  Cache-Control: public, max-age=86400
+
 /og-image.svg
   Cache-Control: public, max-age=86400
 `;
@@ -72,6 +84,7 @@ export function prepareGeneratedPublicFiles(ctx: SiteContext, appPublicDir: stri
   }
   const files: string[] = [];
   writeGenerated(appPublicDir, '_headers', headersFile(), files);
+  writeGenerated(appPublicDir, 'favicon.svg', generatedFavicon(ctx), files);
   if (ctx.siteConfig.seo.ogImage?.mode !== 'none') writeGenerated(appPublicDir, 'og-image.svg', generatedOgImage(ctx), files);
   const adsTxt = ctx.integrationsConfig.ads.adsTxt;
   if (adsTxt.enabled && adsTxt.entries.length > 0) writeGenerated(appPublicDir, 'ads.txt', adsTxt.entries.join('\n') + '\n', files);

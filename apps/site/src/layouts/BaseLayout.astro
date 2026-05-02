@@ -49,6 +49,7 @@ const chromeCopy = locale === 'es'
     <title>{seo.title}</title>
     <meta name="description" content={seo.description} />
     <link rel="canonical" href={seo.canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {seo.noindex && <meta name="robots" content="noindex,nofollow" />}
     {seo.alternates.map((alt) => (
       <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
