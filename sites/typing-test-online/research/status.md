@@ -7,7 +7,7 @@
 - Category: tester
 - Locale: en
 - Market: US
-- Updated: 2026-05-02 05:55 CST
+- Updated: 2026-05-02 17:16 CST
 - Current mode: implement
 - Current phase: launch review gate
 
@@ -15,14 +15,14 @@
 
 - User job: take a web-based typing test and get a result quickly
 - Winning angle: a cleaner tool-first typing test with obvious timer, prompt, input, result state, and local privacy
-- Launch constraint: keep indexing disabled until explicit approval is given
+- Launch constraint: keep indexing disabled until explicit approval is given and a real production domain is configured; approval is now recorded but pages.dev still blocks indexing
 
 ## Evidence Log
 
 - Evidence used: Bing Webmaster rows, site scaffold, typing island source, typing engine source, browser desktop/mobile screenshots, validation command output
 - Decisions made: implement as standalone draft site; use formal-assessment UI; add copyable result summary; count extra typed characters as errors; clean launch-placeholder public copy
 - Implementation implications: shared typing island/engine were updated for all typing modes; site-specific CSS is scoped to `recipe-formal-assessment`
-- Deferred items: indexing approval and certificate-style result pages are deferred
+- Deferred items: a real production domain is still required before indexing can be enabled; certificate-style result pages remain deferred
 
 ## Gate Dashboard
 
@@ -37,13 +37,13 @@
 | Interaction QA | passed | Playwright 15s typing, copy result, reset path | none |
 | Benchmark / performance | passed | `pnpm perf audit typing-test-online`; JS=60.0 KiB gzip / 189.8 KiB raw, CSS=52.5 KiB | none |
 | Research consumption trace | passed | `pnpm site trace-audit typing-test-online` | P0=0, P1=0, P2=0 |
-| Launch review | passed with expected P2 | `pnpm site launch-review typing-test-online --check-scope`; scope drift is intentional and recorded | keep DRAFT_ONLY until approval |
+| Launch review | passed with expected P2 | `pnpm site launch-review typing-test-online --check-scope`; scope drift is intentional and recorded | indexing approval is recorded, but pages.dev still blocks live indexing |
 
 ## Readiness
 
 - Research readiness: 10
 - Design specificity: 9
-- Launch readiness: 7
+- Launch readiness: 8
 - Research status: READY
 - Implementation status: READY
 - Launch status: DRAFT_ONLY
@@ -73,5 +73,5 @@ Out-of-scope dirty files:
 ## Next Command
 
 ```text
-Manual content review, then explicitly approve indexing before changing `allowIndex`.
+Configure a real production domain, then enable indexing and rerun launch verification.
 ```

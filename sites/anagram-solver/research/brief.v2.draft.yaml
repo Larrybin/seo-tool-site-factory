@@ -1,0 +1,67 @@
+schemaVersion: 2
+primaryKeyword: "anagram solver"
+category: "solver"
+
+keywordCluster:
+  - "anagram solver"
+
+intent:
+  userJob: "Use an online anagram solver to complete the task quickly."
+  expectedAction: "Enter the required input, generate the result, and copy or use it."
+  primaryIntent: "tool-use"
+  secondaryIntents: []
+
+competitorInsights:
+  commonStrengths: []
+  commonWeaknesses: []
+  ourOpportunities: []
+
+productBoundary:
+  thisSiteIs: []
+  thisSiteIsNot: []
+
+requiredFeatures: []
+
+niceToHaveFeatures: []
+
+edgeCases:
+  - empty input
+  - invalid input
+  - mobile use
+
+design:
+  direction: ""
+  layoutRecipe: ""
+  visualPersonality: ""
+  typography: ""
+  colorSystem: ""
+  density: ""
+  motion: ""
+  antiTemplateConstraints:
+    - no generic centered hero plus three feature cards
+    - no decorative icon circles
+    - no default purple or blue gradient system
+  reviewedBeforeImplementation: false
+
+privacy:
+  storesUserInput: false
+  processing: client-only
+  analyticsRawInputAllowed: false
+
+qualityBar:
+  toolAboveFold: true
+  mobileFirst: true
+  noLoginForCoreTask: true
+  noAdsNearPrimaryActions: true
+  contentMustBeKeywordSpecific: true
+  designDirectionRequired: true
+  designReviewRequired: true
+
+decisionFrame:
+  userJob: ""
+  winningAngle: ""
+  launchConstraint: ""
+  evidenceUsed: []
+  decisionsMade: []
+  implementationImplications: []
+  deferredItems: []

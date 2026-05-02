@@ -14,9 +14,10 @@ locales:
   en:
     enabled: true
     indexable: false
-    reviewed: false
+    reviewed: true
 indexing:
   allowIndex: false
+  mode: disallow
 primaryTool: typing-test-online
 seo:
   defaultTitle: Typing Test Online - Fast WPM and Accuracy Check
@@ -31,3 +32,5 @@ deployment:
   projectName: seo-tool-typing-test-online
   outputDir: dist/sites/typing-test-online
   accountAlias: typing-test-online
+launch:
+  stage: pages-dev
