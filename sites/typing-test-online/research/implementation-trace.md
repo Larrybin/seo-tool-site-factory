@@ -8,7 +8,7 @@
 - Locale: en
 - Market: US
 - Created: 2026-05-02
-- Updated: 2026-05-02 05:55 CST
+- Updated: 2026-05-02 17:16 CST
 - Trace status: complete
 - Implementation mode: implement
 - Implementation commit or diff reference: working tree diff
@@ -90,7 +90,7 @@ This file proves that research decisions were consumed during implementation. Ea
 |---|---|---|---|
 | Certificate-style result page | Explicitly out of first implementation scope and risks adding login/proof expectations. | None for core typing-test task. | Reconsider only with user approval and separate requirements. |
 | Full competitor page-by-page teardown | Bing top 10 was captured; deep live teardown was not needed for this small implementation. | Low; implementation already addresses the dominant Bing ranking pattern. | Add if preparing for indexing review. |
-| Official indexing approval | Not requested by user. | Launch status remains DRAFT_ONLY; indexing stays disabled. | Ask for explicit approval only after launch review and manual content review. |
+| Official indexing approval | Approved in this run, but a real production domain is still missing. | Launch intent is approved, but indexing remains disabled on pages.dev. | Configure a real production domain, then enable indexing and monitor it. |
 
 ## 8. State Sync
 
@@ -101,12 +101,12 @@ After implementation, reconcile status across research files.
 - `design-review.md` post-UI status updated: yes
 - `launch-review.md` dashboard updated: yes
 - Scope drift checked or recorded: yes
-- Launch status remains draft/noindex unless explicitly approved: yes
+- Launch status remains draft/noindex unless explicitly approved: approval is now recorded, but pages.dev still requires the site to stay noindex
 - Any stale `research-only`, `future implementation`, or `blocked until implement request` wording left after implementation: no blocking stale wording remains; launch stays draft-only by policy
 
 ## 9. Trace Verdict
 
 - Research consumed: yes
 - Implementation complete from research perspective: yes
-- Remaining blockers: launch indexing approval not requested; keep DRAFT_ONLY
-- Next action: manual review and explicit indexing approval if this draft should go live
+- Remaining blockers: real production domain is required before indexing can be enabled
+- Next action: configure the production domain, then enable indexing and verify canary/indexing health

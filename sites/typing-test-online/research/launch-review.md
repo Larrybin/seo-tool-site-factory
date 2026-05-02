@@ -28,8 +28,8 @@
 | UI similarity audit | passed | `pnpm site ui-audit typing-test-online` | Uses `formal-assessment`, distinct from `performance-dashboard`. |
 | Research trace | passed | `pnpm site trace-audit typing-test-online` | P0=0, P1=0, P2=0. |
 | Scope drift | expected-p2 | `pnpm site launch-review typing-test-online --check-scope` | Shared typing island/engine/CSS/layout/favicon generation changed intentionally. |
-| Indexing | draft-noindex | `site.config.yaml` | `allowIndex: false`, locale indexable false. |
-| Launch status | DRAFT_ONLY | no indexing approval requested | Ready for review, not ready to index. |
+| Indexing | approval-recorded-blocked | `site.config.yaml` | Explicit approval is recorded, but pages.dev hosts must remain noindex until a real production domain is configured. |
+| Launch status | DRAFT_ONLY | explicit indexing approval recorded, but domain blocker remains | Validation is clean, but indexing cannot be enabled on pages.dev. |
 
 ## 3. Scores
 
@@ -39,7 +39,7 @@
 
 Score caps applied:
 
-- Indexing approval not requested, so launch status remains DRAFT_ONLY.
+- Explicit indexing approval is now recorded, but pages.dev hosting still caps the launch state at DRAFT_ONLY until a real domain is configured.
 
 ## 4. Validation Commands
 
@@ -68,13 +68,13 @@ Score caps applied:
 ## 6. Launch Decision
 
 - Decision: DRAFT_ONLY
-- Reason: Implementation is reviewable and validation is clean, but explicit indexing approval was not requested.
-- Required fixes before indexing: manual content review and explicit approval to enable indexing.
-- Explicit indexing approval recorded: no
+- Reason: Implementation, QA, SEO, performance, and trace validation are already clean, and explicit indexing approval is recorded, but pages.dev hosts cannot use `indexing.mode=index`.
+- Required fixes before indexing: configure a real production domain and move off pages.dev as the canonical/indexable host.
+- Explicit indexing approval recorded: yes
 
 ## 7. Deferred Items
 
 | Item | Reason | Impact | Next action |
 |---|---|---|---|
-| Enable indexing | Not requested by user. | Site remains noindex/draft. | Ask for explicit approval after review. |
+| Enable indexing | Approval completed in this run, but activation is blocked by pages.dev hosting. | Site remains noindex until a real domain is configured. | Configure production domain, then enable indexing and rerun verification. |
 | Certificate-style result page | Out of scope for the simple typing-test implementation. | None for primary task. | Consider as a separate feature only if needed. |
