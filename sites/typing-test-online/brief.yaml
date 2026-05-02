@@ -3,10 +3,13 @@ primaryKeyword: typing test online
 category: tester
 intent:
   userJob: "Take a web-based typing test and get a result quickly."
+  expectedAction: "Type a timed prompt and review WPM, CPM, accuracy, and errors."
 productBoundary:
   thisSiteIs:
     - an online typing test
-    - a future certificate-style result page
+    - a WPM and accuracy checker
+    - a local timed typing tool
   thisSiteIsNot:
     - a full typing course
     - a long paragraph practice library
+    - a login-gated certificate product

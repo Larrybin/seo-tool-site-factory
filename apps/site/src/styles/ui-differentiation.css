@@ -4,6 +4,7 @@ body.recipe-glitch-playground { color: #fff7ed; background: radial-gradient(circ
 body.recipe-elegant-generator { color: #241713; background: linear-gradient(180deg, #fff7f1 0, #ffffff 28rem, #fff1f2 100%); font-family: "Avenir Next", "Trebuchet MS", "Segoe UI", sans-serif; }
 body.recipe-file-drop-studio { color: #10201f; background: linear-gradient(180deg, #eefbf6 0, #ffffff 34rem); font-family: "Avenir Next", "Trebuchet MS", "Segoe UI", sans-serif; }
 body.recipe-performance-dashboard { color: #181512; background: linear-gradient(180deg, #f4f1ea 0, #fffdf8 34rem); font-family: "Avenir Next", "Trebuchet MS", "Segoe UI", sans-serif; }
+body.recipe-formal-assessment { color: #17202a; background: linear-gradient(180deg, #eef3f7 0, #ffffff 32rem); font-family: "Avenir Next", "Trebuchet MS", "Segoe UI", sans-serif; }
 body.recipe-word-solver { background: #f8fafc; }
 body.recipe-worksheet-learning { background: #fffdf7; }
 body.recipe-writing-assistant { background: linear-gradient(180deg, #f8fafc, #eef2f7); }
@@ -24,6 +25,12 @@ body.recipe-file-drop-studio .nav a { min-width: 44px; min-height: 44px; display
 body.recipe-file-drop-studio .language-switcher a { min-width: 44px; justify-content: center; }
 body.recipe-file-drop-studio .language-switcher a[aria-current="true"] { border-color: #0f766e; background: #0f766e; color: #ffffff; }
 .site-header--formal { background: #fff; border-bottom: 1px solid #dbe3ef; }
+body.recipe-formal-assessment .site-header--formal { background: rgba(255, 255, 255, .9); border-bottom: 1px solid rgba(23, 32, 42, .1); backdrop-filter: blur(12px); }
+body.recipe-formal-assessment .brand { min-height: 44px; color: #17202a; }
+body.recipe-formal-assessment .brand-mark { border-radius: 7px; background: #17202a; color: #9ddbd8; }
+body.recipe-formal-assessment .nav a { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; color: #2d4a57; font-weight: 800; }
+body.recipe-formal-assessment .language-switcher a { min-width: 44px; justify-content: center; }
+body.recipe-formal-assessment .language-switcher a[aria-current="true"] { border-color: #256f6c; background: #256f6c; color: #ffffff; }
 .site-header--editorial { background: #fffdf7; border-bottom: 1px solid #efe2c6; }
 .site-header--trust { background: #f8fafc; border-bottom: 1px solid #dbe3ef; }
 body.recipe-performance-dashboard .site-header--compact { border-bottom: 1px solid rgba(24, 21, 18, .08); background: rgba(244, 241, 234, .88); backdrop-filter: blur(12px); }
@@ -43,6 +50,13 @@ body.recipe-file-drop-studio .eyebrow { color: #0f766e; letter-spacing: .08em; }
 .badge { display: inline-flex; align-items: center; border-radius: 999px; padding: 7px 12px; background: color-mix(in srgb, var(--factory-primary) 12%, #fff); color: color-mix(in srgb, var(--factory-primary) 72%, #0f172a); font-size: .88rem; font-weight: 700; }
 .page-block--hero-metric .block-inner, .page-block--hero-test-setup .block-inner { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(260px, .7fr); gap: 26px; align-items: center; }
 .page-block--hero-metric .block-inner::after { content: "WPM\A Accuracy\A Errors"; white-space: pre-line; border-radius: var(--factory-radius); padding: 28px; background: #111827; color: #fff; font-size: 1.25rem; font-weight: 800; line-height: 2.05; box-shadow: 0 22px 54px rgba(17, 24, 39, .22); }
+body.recipe-formal-assessment .page-block--hero-test-setup { padding: 18px 0 0; }
+body.recipe-formal-assessment .page-block--hero-test-setup .block-inner { display: block; }
+body.recipe-formal-assessment .page-block--hero-test-setup h1 { max-width: 760px; margin-bottom: 10px; color: #17202a; font-size: clamp(1.9rem, 4vw, 3.3rem); line-height: 1; }
+body.recipe-formal-assessment .page-block--hero-test-setup .hero-lead { max-width: 720px; color: #40515f; font-size: clamp(1rem, 1.5vw, 1.18rem); line-height: 1.55; }
+body.recipe-formal-assessment .page-block--hero-test-setup .eyebrow { color: #256f6c; letter-spacing: .08em; }
+body.recipe-formal-assessment .page-block--hero-test-setup .badge-row { margin-top: 10px; }
+body.recipe-formal-assessment .page-block--hero-test-setup .badge { border: 1px solid rgba(37, 111, 108, .16); border-radius: 7px; background: #ffffff; color: #256f6c; box-shadow: none; }
 body.recipe-performance-dashboard .page-block--hero-metric { padding: 56px 0 18px; }
 body.recipe-performance-dashboard .page-block--hero-metric .block-inner { grid-template-columns: minmax(0, 1fr) 290px; gap: clamp(26px, 5vw, 72px); }
 body.recipe-performance-dashboard .page-block--hero-metric .eyebrow,
@@ -83,6 +97,35 @@ body.recipe-glitch-playground .page-block--hero-dramatic .eyebrow { margin-botto
 body.recipe-glitch-playground .page-block--hero-dramatic .hero-lead { margin: 0; }
 body.recipe-glitch-playground .page-block--hero-dramatic .badge { border: 1px solid rgba(248, 113, 113, .2); background: rgba(69, 10, 10, .68); color: #fecaca; }
 .page-block--tool-dashboard .tool-shell, .page-block--tool-certificate .tool-shell { border: 1px solid rgba(99, 102, 241, .18); box-shadow: 0 18px 44px rgba(79, 70, 229, .13); }
+body.recipe-formal-assessment .page-block--tool-certificate { padding-top: 0; }
+body.recipe-formal-assessment .page-block--tool-certificate .tool-shell { max-width: 1040px; margin: 0 auto; border: 1px solid rgba(23, 32, 42, .11); border-radius: 14px; background: #ffffff; box-shadow: 0 28px 72px rgba(23, 32, 42, .1); }
+body.recipe-formal-assessment .typing-test { gap: 16px; }
+body.recipe-formal-assessment .typing-test__topbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-bottom: 14px; border-bottom: 1px solid rgba(23, 32, 42, .1); }
+body.recipe-formal-assessment .typing-test__topbar strong { display: block; color: #17202a; font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.1; }
+body.recipe-formal-assessment .typing-test__eyebrow { margin: 0 0 5px; color: #256f6c; font-size: .78rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+body.recipe-formal-assessment .duration-toggle, body.recipe-formal-assessment .prompt-options { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+body.recipe-formal-assessment .duration-option, body.recipe-formal-assessment .prompt-chip { min-height: 44px; padding: 9px 12px; border: 1px solid rgba(23, 32, 42, .12); border-radius: 8px; background: #f4f8fa; color: #17202a; box-shadow: none; }
+body.recipe-formal-assessment .duration-option.active, body.recipe-formal-assessment .prompt-chip.active { border-color: #256f6c; background: #256f6c; color: #ffffff; }
+body.recipe-formal-assessment .duration-option:disabled, body.recipe-formal-assessment .prompt-chip:disabled { cursor: not-allowed; opacity: .72; }
+body.recipe-formal-assessment .typing-test__stage { display: grid; gap: 10px; }
+body.recipe-formal-assessment .prompt-card { padding: clamp(16px, 2.4vw, 24px); border: 1px solid rgba(23, 32, 42, .1); border-radius: 12px; background: #f8fbfc; }
+body.recipe-formal-assessment .prompt-card p { margin: 8px 0 0; color: #17202a; font-size: clamp(1.05rem, 1.7vw, 1.42rem); line-height: 1.62; }
+body.recipe-formal-assessment .typing-progress { height: 9px; overflow: hidden; border-radius: 999px; background: #dce8ec; }
+body.recipe-formal-assessment .typing-progress span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #256f6c, #56a3a0); transition: width .2s ease; }
+body.recipe-formal-assessment .typing-input-panel { display: grid; gap: 10px; }
+body.recipe-formal-assessment .typing-input-panel label { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; color: #17202a; }
+body.recipe-formal-assessment .typing-input-panel label span { color: #5e6f7b; font-size: .86rem; font-weight: 800; }
+body.recipe-formal-assessment .typing-input-panel textarea { min-height: 164px; border-color: rgba(23, 32, 42, .14); border-radius: 12px; background: #ffffff; color: #17202a; font-size: 1.05rem; line-height: 1.65; box-shadow: inset 0 1px 0 rgba(23, 32, 42, .03); }
+body.recipe-formal-assessment .typing-input-panel textarea:focus { outline: 3px solid rgba(37, 111, 108, .22); border-color: #256f6c; }
+body.recipe-formal-assessment .typing-metrics { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+body.recipe-formal-assessment .typing-metrics .metric { border-color: rgba(23, 32, 42, .1); border-radius: 10px; background: #17202a; color: #ffffff; }
+body.recipe-formal-assessment .typing-metrics .metric .small { color: #9ddbd8; font-weight: 900; text-transform: uppercase; }
+body.recipe-formal-assessment .typing-metrics .metric strong { margin-top: 7px; color: #ffffff; font-size: clamp(1.65rem, 3vw, 2.45rem); font-variant-numeric: tabular-nums; }
+body.recipe-formal-assessment .typing-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+body.recipe-formal-assessment .typing-actions button { min-height: 46px; border-radius: 8px; background: #256f6c; color: #ffffff; }
+body.recipe-formal-assessment .typing-actions button.secondary { border: 1px solid rgba(23, 32, 42, .12); background: #f4f8fa; color: #17202a; }
+body.recipe-formal-assessment .result-summary { margin: 0; padding: 12px 14px; border: 1px solid rgba(37, 111, 108, .18); border-radius: 10px; background: #eef8f7; color: #173f3d; font-weight: 800; }
+body.recipe-formal-assessment .typing-privacy { margin: 0; color: #5e6f7b; }
 body.recipe-performance-dashboard .page-block--tool-dashboard { padding-top: 14px; }
 body.recipe-performance-dashboard .page-block--tool-dashboard .tool-shell { max-width: 980px; margin: 0 auto; border: 1px solid rgba(24, 21, 18, .09); background: #fffdf8; box-shadow: 0 28px 80px rgba(24, 21, 18, .1); }
 body.recipe-performance-dashboard .typing-test { gap: 18px; }
@@ -204,6 +247,10 @@ body.recipe-file-drop-studio .step-card, body.recipe-file-drop-studio .content-c
 body.recipe-file-drop-studio .step-number { background: #0f766e; }
 body.recipe-performance-dashboard .step-card, body.recipe-performance-dashboard .content-card, body.recipe-performance-dashboard .privacy-panel { border-color: rgba(24, 21, 18, .08); border-radius: 14px; background: #fffdf8; box-shadow: 0 18px 46px rgba(24, 21, 18, .06); }
 body.recipe-performance-dashboard .step-number { border-radius: 9px; background: #f97316; color: #181512; }
+body.recipe-formal-assessment .step-card, body.recipe-formal-assessment .example-card, body.recipe-formal-assessment .content-card, body.recipe-formal-assessment .privacy-panel { border-color: rgba(23, 32, 42, .1); border-radius: 10px; background: #ffffff; box-shadow: 0 18px 42px rgba(23, 32, 42, .055); }
+body.recipe-formal-assessment .step-number { border-radius: 7px; background: #256f6c; color: #ffffff; }
+body.recipe-formal-assessment .content-card p, body.recipe-formal-assessment .content-card li, body.recipe-formal-assessment .example-card { color: #40515f; }
+body.recipe-formal-assessment .footer { border-top-color: rgba(23, 32, 42, .1); color: #5e6f7b; }
 body.recipe-elegant-generator .example-card, body.recipe-elegant-generator .content-card, body.recipe-elegant-generator .faq-card { border-color: rgba(124, 45, 18, .1); border-radius: 18px; background: #fffdf9; box-shadow: 0 18px 46px rgba(124, 45, 18, .06); }
 body.recipe-elegant-generator .eyebrow { color: #7c2d12; }
 body.recipe-elegant-generator .content-card p, body.recipe-elegant-generator .content-card li, body.recipe-elegant-generator .example-card { color: #5f463c; }
@@ -239,6 +286,30 @@ body.recipe-glitch-playground .hero-lead, body.recipe-glitch-playground .guide-c
   body.recipe-file-drop-studio .step-card { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: center; padding: 14px; }
   body.recipe-file-drop-studio .step-card p { margin: 0; }
   body.recipe-file-drop-studio .step-number { width: 30px; height: 30px; margin: 0; }
+  body.recipe-formal-assessment .site-header-inner { align-items: center; flex-direction: row; min-height: 56px; padding: 0; }
+  body.recipe-formal-assessment .nav { gap: 10px; }
+  body.recipe-formal-assessment .page-block--hero-test-setup { padding: 18px 0 6px; }
+  body.recipe-formal-assessment .page-block--hero-test-setup .block-inner { display: block; }
+  body.recipe-formal-assessment .page-block--hero-test-setup h1 { margin-bottom: 8px; font-size: clamp(1.85rem, 9vw, 2.55rem); line-height: 1; }
+  body.recipe-formal-assessment .page-block--hero-test-setup .hero-lead { font-size: .94rem; line-height: 1.38; }
+  body.recipe-formal-assessment .page-block--hero-test-setup .badge-row { display: none; }
+  body.recipe-formal-assessment .page-block--tool-certificate { padding-top: 0; }
+  body.recipe-formal-assessment .page-block--tool-certificate .tool-shell { padding: 12px; border-radius: 12px; }
+  body.recipe-formal-assessment .typing-test { gap: 12px; }
+  body.recipe-formal-assessment .typing-test__topbar { display: grid; gap: 10px; padding-bottom: 10px; }
+  body.recipe-formal-assessment .typing-test__topbar strong { font-size: 1.12rem; }
+  body.recipe-formal-assessment .duration-toggle, body.recipe-formal-assessment .prompt-options { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding-bottom: 2px; }
+  body.recipe-formal-assessment .duration-option { flex: 0 0 54px; min-height: 44px; padding-inline: 8px; }
+  body.recipe-formal-assessment .prompt-chip { flex: 0 0 auto; min-height: 40px; }
+  body.recipe-formal-assessment .prompt-card { padding: 10px; }
+  body.recipe-formal-assessment .prompt-card p { font-size: .92rem; line-height: 1.38; }
+  body.recipe-formal-assessment .typing-input-panel label { align-items: flex-start; flex-direction: column; gap: 2px; }
+  body.recipe-formal-assessment .typing-input-panel textarea { min-height: 118px; font-size: 1rem; }
+  body.recipe-formal-assessment .typing-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  body.recipe-formal-assessment .typing-metrics .metric:first-child { grid-column: 1 / -1; }
+  body.recipe-formal-assessment .typing-metrics .metric { padding: 12px; }
+  body.recipe-formal-assessment .typing-metrics .metric strong { font-size: 2rem; }
+  body.recipe-formal-assessment .typing-actions button { width: 100%; justify-content: center; }
   body.recipe-performance-dashboard .site-header-inner { align-items: center; flex-direction: row; min-height: 56px; padding: 0; }
   body.recipe-performance-dashboard .page-block--hero-metric { padding: 20px 0 10px; }
   body.recipe-performance-dashboard .page-block--hero-metric .block-inner { display: block; }

@@ -9,6 +9,7 @@ analytics:
     - locale
     - duration
     - mode
+    - promptBucket
     - wpmBucket
     - accuracyBucket
 options:
@@ -21,8 +22,12 @@ options:
     - 300
   defaultDuration: 60
   prompts:
-    - "This online typing test gives you a quick estimate of speed and accuracy. Type the prompt, finish the timer, and review your result."
-    - "A clean online typing test should be easy to start, easy to finish, and easy to understand."
+    - label: 60 second check
+      text: "This online typing test gives you a quick estimate of speed and accuracy. Type the prompt, finish the timer, and review your result."
+    - label: Accuracy warmup
+      text: "A clean online typing test should be easy to start, easy to finish, and easy to understand before you practice longer passages."
+    - label: Work sample
+      text: "Reliable typing matters for emails, notes, reports, support replies, and any task where clear text needs to be written quickly."
   showWpm: true
   showCpm: true
   showAccuracy: true
